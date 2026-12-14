@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTS The City Arirang · Singapore trip</title>
+<meta name="claude:search" content="A phone-first travel app for a five-day BTS fan trip to Singapore in December, staying in Johor Bahru and crossing the border by bus each day. Bottom tab bar and side menu switch between a home screen, day-by-day plans grouped by area, transport and border-crossing guides, a money and budget calculator, mobile data options, a café and food directory with drawn signature dishes, photo spots and a checklist. Styled in Arirang red; also known as an itinerary app, trip planner or travel booklet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Kanit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f7,#0f0809);--panel:light-dark(#ffffff,#1a0f11);--ink:light-dark(#171214,#f5ecec);--soft:light-dark(#62585c,#bfb1b3);--red:light-dark(#c8102e,#ff4560);--deep:#8a0019;--line:light-dark(#efdfe1,#33201f);--tint:light-dark(#fff0f1,#2a1316);--pur:light-dark(#6a3df0,#ab8fff);--warnbg:light-dark(#fff3d9,#33260c);--warnink:light-dark(#6b4400,#ffd88a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:Kanit,Anuphan,sans-serif;line-height:1.15;margin:0;font-weight:600}
+a{color:var(--red)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.pic{position:relative;display:block;overflow:hidden;aspect-ratio:200/140;background:var(--tint)}
+.pic .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg,#7a0d1e,#c8102e 60%,#f2a541);line-height:1.2}
+.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcard .ph,.sc .ph{font-size:0}
+.gomini{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px;font-size:12px;color:var(--ink)}
+.gomini span{background:var(--tint);border-radius:999px;padding:2px 8px;white-space:nowrap}
+table.go{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}
+table.go th{text-align:left;white-space:nowrap;vertical-align:top;padding:6px 8px 6px 0;font-weight:600}
+table.go td{padding:6px 0;border-top:1px solid var(--line)}
+table.go th{border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:56px}
+.top .ib{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:#fff;flex:none}
+.top .ib:hover{background:rgba(255,255,255,.12)}
+.top .tt{flex:1;font-family:Kanit;font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tt small{display:block;font-family:Anuphan;font-size:12px;opacity:.8}
+.today{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px;flex:none}
+.app{max-width:780px;margin:0 auto;padding:0 14px}
+.view{display:none;padding:16px 0 28px}
+.view.on{display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;color:var(--soft);font-size:12px;min-height:60px}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--red);font-weight:600}
+.drawer{position:fixed;inset:0;z-index:40;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(86vw,320px);background:var(--panel);overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.drawer h3{font-size:13px;color:var(--soft);margin:16px 6px 6px;font-family:Anuphan;font-weight:600}
+.drawer a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:44px}
+.drawer a.on{background:var(--tint);color:var(--red);font-weight:600}
+.drawer .dn{font-family:Kanit;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--red);display:grid;place-items:center;flex:none;font-size:15px}
+@media(min-width:1100px){body{padding-left:300px}.drawer{display:block;inset:56px auto 0 0;width:300px}.drawer .scrim{display:none}.drawer nav{width:300px;border-right:1px solid var(--line)}#menuBtn{display:none}.tabs{left:300px}}
+</style>
+<header class="top">
+  <button class="ib" id="menuBtn" type="button" aria-label="เปิดเมนู"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="tt" id="ttl">BTS THE CITY ARIRANG<small>สิงคโปร์ · 17–21 ธ.ค. 2026</small></div>
+  <button class="today" id="todayBtn" type="button">วันนี้</button>
+</header>
+
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+<nav aria-label="เมนูทั้งหมด">
+  <h3>ภาพรวม</h3>
+  <a href="#home"><span class="dn">⌂</span>หน้าแรก</a>
+  <h3>แผนรายวัน (จัดตามโซน)</h3>
+  <a href="#d17"><span class="dn">17</span>พฤ. · JB ย่านเมืองเก่า</a>
+  <a href="#d18"><span class="dn">18</span>ศ. · ไชนาทาวน์ → ซีวิค → มารีน่าเบย์</a>
+  <a href="#d19"><span class="dn">19</span>ส. · ตันจงปาการ์ → ออร์ชาร์ด → Barrage → Jewel</a>
+  <a href="#d20"><span class="dn">20</span>อา. · Mandai → Lavender → คอนเสิร์ต</a>
+  <a href="#d21"><span class="dn">21</span>จ. · JB เช้า → บินกลับ</a>
+  <h3>คู่มือ</h3>
+  <a href="#go"><span class="dn">🚇</span>MRT · บัส · Grab</a>
+  <a href="#border"><span class="dn">🛂</span>ข้ามแดน & ตม.</a>
+  <a href="#money"><span class="dn">฿</span>เงิน & งบประมาณ</a>
+  <a href="#net"><span class="dn">📶</span>อินเทอร์เน็ต</a>
+  <h3>สถานที่</h3>
+  <a href="#food"><span class="dn">☕</span>ร้านอาหาร & คาเฟ่</a>
+  <a href="#photo"><span class="dn">📷</span>จุดถ่ายรูป</a>
+  <h3>เตรียมตัว</h3>
+  <a href="#check"><span class="dn">✓</span>เช็กลิสต์</a>
+  <a href="#sources"><span class="dn">i</span>แหล่งข้อมูล</a>
+</nav></div>
+
+<style>
+.hero{background:var(--deep);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.hero .in{padding:18px 18px 6px}
+.hero h1{font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.05}
+.hero p{margin:6px 0 0;opacity:.9}
+.pill{display:inline-block;background:#fff;color:var(--deep);border-radius:999px;padding:4px 12px;font-family:Kanit;font-size:14px;margin-top:10px}
+.hero .pic{width:100%;aspect-ratio:400/190}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.lbl{font-size:13px;color:var(--soft)}
+.big{font-family:Kanit;font-size:22px;line-height:1.2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--red);color:var(--red);text-decoration:none;font-weight:600;background:transparent;cursor:pointer;font-size:15px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;font-weight:500}
+.h2{font-size:22px;margin:22px 0 10px}
+.days{display:grid;gap:10px}
+.dcard{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px}
+.dcard .pic{width:96px;border-radius:12px}
+.dcard b{font-family:Kanit;font-weight:600;font-size:17px;display:block;line-height:1.2}
+.dcard .z{font-size:13px;color:var(--soft)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.quick a{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);min-height:84px;display:grid;align-content:space-between}
+.quick a b{font-family:Kanit;font-weight:600}
+.quick a span{font-size:13px;color:var(--soft)}
+.alert{background:var(--red);color:#fff;border-radius:18px;padding:14px;display:grid;gap:10px}
+.alert div{background:rgba(0,0,0,.16);border-radius:12px;padding:10px 12px;font-size:15px}
+.alert b{font-family:Kanit;font-weight:600;display:block}
+</style>
+<main class="app">
+
+<section class="view" data-view="home">
+  <div class="hero">
+    <div class="in">
+      <h1>BTS THE CITY ARIRANG</h1>
+      <p>ทริปสิงคโปร์ 17–21 ธ.ค. 2026 · พัก Belllo Hotel JB Central · ข้ามแดนด้วยบัสทุกวัน</p>
+      <span class="pill" id="count">…</span>
+    </div>
+    <span class="pic heroimg"><span class="ph"></span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marina_Bay_Sands_and_the_skyline_of_the_Central_Business_District%2C_Singapore%2C_at_night_-_20120723.jpg?width=800" alt="Marina Bay ยามค่ำ" referrerpolicy="no-referrer"></span>
+  </div>
+  <div class="card" id="nowCard"></div>
+  <h2 class="h2">5 วัน จัดตามโซน</h2>
+  <div class="days" id="dayCards"></div>
+  <h2 class="h2">คู่มือด่วน</h2>
+  <div class="quick">
+    <a href="#border"><b>ข้ามแดน</b><span>ขั้นตอน ตม. + สายรถบัส</span></a>
+    <a href="#go"><b>MRT · บัส</b><span>สายที่ใช้แต่ละวัน</span></a>
+    <a href="#money"><b>เงิน & งบ</b><span>เรท ค่าใช้จ่าย ตัวแปลงเงิน</span></a>
+    <a href="#net"><b>เน็ต 2 ประเทศ</b><span>eSIM / โรมมิ่ง</span></a>
+    <a href="#food"><b>ร้าน & คาเฟ่</b><span>เมนูเด่นของแต่ละร้าน</span></a>
+    <a href="#photo"><b>จุดถ่ายรูป</b><span>cityscape · landscape</span></a>
+  </div>
+  <h2 class="h2">ต้องรู้</h2>
+  <div class="alert">
+    <div><b>กรอก SGAC + MDAC ทุกครั้งที่ข้ามแดน</b>ทำออนไลน์ฟรีล่วงหน้าได้ไม่เกิน 3 วัน แยกคนละใบ (ดูหน้า "ข้ามแดน")</div>
+    <div><b>บัส Causeway Link ไม่รับเงินสดแล้ว</b>ตั้งแต่ 1 ต.ค. 2026 ใช้บัตร Visa/Mastercard แบบแตะได้</div>
+    <div><b>Bird Paradise ปิด 18:00</b>รับคนเข้าสุดท้าย 17:00 จึงย้ายไปรอบเช้าวันที่ 20 ส่วน Night Safari ไปตอนเย็นเหมือนเดิม</div>
+    <div><b>ไม่มีกระเป๋าโหลดฟรี</b>ถ้าจะซื้อ merch ให้ซื้อน้ำหนักเพิ่มในแอป AirAsia ก่อนวันบินกลับ</div>
+    <div><b>บุหรี่ไฟฟ้าผิดกฎหมายในสิงคโปร์</b>ห้ามพกข้ามแดนเด็ดขาด</div>
+  </div>
+</section>
+
+<style>
+.dsel{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.dsel::-webkit-scrollbar{display:none}
+.dsel a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px;min-height:48px;display:grid;justify-items:center;line-height:1.2}
+.dsel a b{font-family:Kanit;font-size:18px;font-weight:600}
+.dsel a span{font-size:11px;color:var(--soft)}
+.dsel a.on{background:var(--red);border-color:var(--red);color:#fff}.dsel a.on span{color:#fff}
+.dhead{border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.dhead .pic{width:100%}
+.dhead .in{padding:14px}
+.dhead h2{font-size:clamp(22px,5.4vw,30px)}
+.route{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:8px;font-size:13px}
+.route span{background:var(--tint);color:var(--red);border-radius:999px;padding:2px 10px}
+.route i{font-style:normal;color:var(--soft)}
+.dmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.dmeta div{background:var(--bg);border-radius:12px;padding:8px;font-size:12px;color:var(--soft)}
+.dmeta b{display:block;color:var(--ink);font-family:Kanit;font-size:15px;font-weight:600}
+.tl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.st{display:grid;grid-template-columns:58px 1fr;gap:10px}
+.st .tm{font-family:Kanit;font-size:16px;text-align:center;padding-top:6px}
+.st .tm small{display:block;font-family:Anuphan;font-size:11px;color:var(--soft)}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px;text-align:left;cursor:pointer;width:100%}
+.sc .pic{width:84px;border-radius:10px}
+.sc h3{font-size:16px;font-weight:600;line-height:1.25}
+.sc p{margin:2px 0 0;font-size:13px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st.now .sc{border:2px solid var(--red)}
+.st.now .tm{color:var(--red)}
+.tg{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;margin-right:3px;background:var(--tint);color:var(--red)}
+.tg.bts{background:var(--pur);color:#fff}.tg.photo{background:var(--red);color:#fff}.tg.move{background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.warn{background:var(--warnbg);color:var(--warnink);border-radius:12px;padding:8px 10px;font-size:14px;margin-top:10px}
+</style>
+<section class="view" data-view="day">
+  <div class="dsel" id="dsel"></div>
+  <div id="dayBody"></div>
+</section>
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg a{text-align:center;text-decoration:none;color:var(--soft);border-radius:10px;padding:8px 2px;font-size:14px;min-height:40px}
+.seg a.on{background:var(--red);color:#fff;font-weight:600}
+.gsec{display:grid;gap:12px}
+.gsec h2{font-size:24px}
+.gsec h3{font-size:18px;margin-bottom:6px}
+.gsec p{margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:Kanit;background:var(--red);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Kanit;font-weight:500;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+.lines svg{width:100%;height:auto;display:block}
+.opt{display:grid;gap:10px}
+.opt .card b{font-family:Kanit;font-size:17px;font-weight:600}
+.rec{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px;vertical-align:middle}
+.conv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.conv label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.conv input,.conv select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.out{font-family:Kanit;font-size:28px;color:var(--red)}
+.bar{height:10px;border-radius:5px;background:var(--red)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="view" data-view="guide">
+  <nav class="seg" aria-label="หมวดคู่มือ"><a href="#go">เดินทาง</a><a href="#border">ข้ามแดน</a><a href="#money">เงิน</a><a href="#net">เน็ต</a></nav>
+
+  <div class="gsec" data-g="go">
+    <div class="card"><h3 style="font-size:18px">สรุปค่าเดินทาง 3 แบบ</h3>
+      <p style="margin:4px 0">ในแผนรายวัน แต่ละจุดจะมีป้ายราคา 🚌 บัส · 🚇 MRT/รถไฟ · 🚗 Grab กดที่การ์ดเพื่อดูวิธีไปแบบเต็ม</p>
+      <ul style="margin:6px 0 0;padding-left:18px">
+        <li>MRT/บัสสิงคโปร์คิดตามระยะทาง แตะบัตรราว S$1.28–2.57 ต่อเที่ยว (ราคาขึ้นอีก 12–13 เซ็นต์ตั้งแต่ 26 ธ.ค. หลังทริป)</li>
+        <li>ข้ามแดน: บัส 950/160/170X ราว S$1.6–1.9 · CW1 ราว S$2 · CW2 S$4.80 (24 ชม.) · รถไฟ KTM Shuttle Tebrau RM5 (JB→SG) / S$5 (SG→JB) ต้องจองล่วงหน้า</li>
+        <li>Grab ข้ามแดนเปิดแล้วตั้งแต่ พ.ค. 2026 ราคาต่อคัน: SG→JB ราว S$80–115 · JB→SG ราว RM240–335</li>
+        <li>รถไฟ RTS Link (JB–Woodlands North) ยังไม่เปิดช่วงทริปนี้ (คาดว่า ก.พ. 2027)</li>
+        <li>ราคา Grab ในหน้านี้เป็นการประมาณจากระยะทาง ราคาจริงดูในแอปก่อนกด</li>
+      </ul>
+    </div>
+    <h2>MRT · บัส · Grab</h2>
+    <div class="card lines">
+      <h3>สาย MRT ที่ใช้ในทริปนี้</h3>
+      <svg viewBox="0 0 360 300" role="img" aria-label="แผนผังย่อสาย MRT ที่ใช้: TEL สีน้ำตาลจาก Woodlands ลงมาถึง Gardens by the Bay, NSL สีแดงจาก Kranji ผ่าน Woodlands, Khatib ถึง City Hall, CCL สีส้มจาก Bishan ไป Stadium, EWL สีเขียวจาก City Hall ไป Bugis และ Changi Airport, DTL สีน้ำเงินจาก Bayfront ไป Expo">
+        <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M150 30 V270" stroke="#9d5b25"/>
+          <path d="M70 30 H150 L250 80 V180 L200 210" stroke="#d42e12"/>
+          <path d="M250 130 L320 130 V170" stroke="#fa9e0d"/>
+          <path d="M200 210 L270 210 L330 250" stroke="#009645"/>
+          <path d="M150 262 H230 L300 262 L330 250" stroke="#005ec4" stroke-dasharray="1 0"/>
+        </g>
+        <g fill="#fff" stroke="#171214" stroke-width="2">
+          <circle cx="150" cy="30" r="6"/><circle cx="70" cy="30" r="5"/><circle cx="250" cy="80" r="5"/><circle cx="250" cy="130" r="6"/><circle cx="320" cy="170" r="6"/><circle cx="200" cy="210" r="6"/><circle cx="270" cy="210" r="5"/><circle cx="330" cy="250" r="6"/>
+          <circle cx="150" cy="110" r="5"/><circle cx="150" cy="140" r="5"/><circle cx="150" cy="175" r="5"/><circle cx="150" cy="205" r="5"/><circle cx="150" cy="262" r="6"/><circle cx="230" cy="262" r="5"/>
+        </g>
+        <g font-family="Anuphan,sans-serif" font-size="12" fill="currentColor">
+          <text x="160" y="24">Woodlands (950)</text><text x="44" y="50">Kranji (CW1)</text><text x="258" y="84">Khatib → Mandai</text><text x="258" y="126">Bishan</text><text x="276" y="190">Stadium</text>
+          <text x="96" y="114">Orchard</text><text x="78" y="144">Great World</text><text x="76" y="179">Outram Park</text><text x="98" y="209">Maxwell</text><text x="166" y="228">City Hall</text><text x="252" y="228">Bugis</text>
+          <text x="58" y="280">Gardens by the Bay</text><text x="204" y="282">Bayfront</text><text x="270" y="244">Changi Airport</text>
+        </g>
+        <g font-family="Kanit,sans-serif" font-size="11"><text x="158" y="70" fill="#9d5b25">TEL</text><text x="98" y="22" fill="#d42e12">NSL</text><text x="284" y="122" fill="#fa9e0d">CCL</text><text x="290" y="222" fill="#009645">EWL</text><text x="250" y="276" fill="#005ec4">DTL</text></g>
+      </svg>
+      <p class="lbl">แผนผังย่อ ไม่ตามสเกล · TEL (สีน้ำตาล) วิ่งตรงจาก Woodlands ไป Great World, Havelock (Tiong Bahru), Outram Park และ Gardens by the Bay จึงเป็นสายหลักของทริปนี้</p>
+    </div>
+    <div class="card"><h3>ค่ารถ & วิธีจ่าย (สิงคโปร์)</h3>
+      <p>แตะบัตร Visa/Mastercard แบบ contactless (หรือ Apple Pay/Google Pay) ที่ประตู MRT และบนบัสได้เลยโดยไม่ต้องลงทะเบียน ค่าโดยสารคิดตามระยะทางราว S$1.28–2.57 ต่อเที่ยว บัตรต่างประเทศเสียค่าธรรมเนียมเพิ่ม <b>S$0.60 ต่อวัน</b> ใช้บัตรใบเดียวกันทั้งแตะเข้าและแตะออก และหยิบบัตรออกมาแตะทีละใบ</p>
+    </div>
+    <div class="card"><h3>เส้นทางหลักของแต่ละวัน</h3>
+      <table class="stack"><thead><tr><th>วัน</th><th>ข้ามแดน</th><th>MRT ในสิงคโปร์</th><th>ขากลับ JB</th></tr></thead><tbody id="routeTable"></tbody></table>
+    </div>
+    <div class="card"><h3>Grab (ใช้ได้ทั้ง JB และสิงคโปร์)</h3>
+      <p>ใช้แอปเดียวกันได้ทั้งสองประเทศ ผูกบัตรไว้ก่อนเดินทาง · Senai → ตัวเมือง JB ประมาณ RM40–60 ใช้เวลา 30–40 นาที · ในเมือง JB ระยะสั้นมักไม่กี่สิบริงกิต · Grab ในสิงคโปร์แพงกว่ามาก จึงใช้เฉพาะช่วงที่ไม่มีทางเลือก เช่น ตอนดึกหรือตอนเหนื่อยมาก</p>
+    </div>
+  </div>
+
+  <div class="gsec" data-g="border">
+    <h2>ข้ามแดน & ตม.</h2>
+    <div class="card"><h3>ก่อนข้ามแดนทุกครั้ง</h3>
+      <ol class="steps">
+        <li><div><b>SG Arrival Card (SGAC)</b> กรอกฟรีที่เว็บไซต์ ICA หรือแอป MyICA ภายใน 3 วันก่อนเข้าประเทศ ต้องทำใหม่ทุกครั้งที่เข้าสิงคโปร์ (17 ไม่ต้อง · 18, 19, 20 ต้องทำ)</div></li>
+        <li><div><b>Malaysia Digital Arrival Card (MDAC)</b> กรอกฟรีในเว็บไซต์ ตม. มาเลเซีย ภายใน 3 วันก่อนเข้า ใบหนึ่งใช้ได้กับวันเข้าวันเดียว จึงต้องทำ 17 (เข้าทางเครื่องบิน), 18, 19 และ 20 (ถ้ากลับหลังเที่ยงคืนให้ใส่วันที่ 21)</div></li>
+        <li><div>ระวังเว็บไซต์ปลอมที่เก็บเงิน ของจริงไม่มีค่าใช้จ่าย · แคปหน้าจอที่ยืนยันแล้วเก็บไว้</div></li>
+      </ol>
+    </div>
+    <div class="card"><h3>ขาไปสิงคโปร์ (ทำแบบนี้ทุกเช้า)</h3>
+      <ol class="steps">
+        <li><div><b>เดินจากโรงแรมไป JB CIQ (อาคาร BSI)</b> ใช้เวลา 10–15 นาที ผ่านทางเชื่อม JB Sentral · <a href="https://www.google.com/maps/dir/?api=1&origin=Belllo+Hotel+JB+Central&destination=Bangunan+Sultan+Iskandar+CIQ+Johor+Bahru&travelmode=walking" target="_blank" rel="noopener">นำทางเดิน</a></div></li>
+        <li><div><b>ผ่าน ตม. ขาออกมาเลเซีย</b> แล้วลงไปชั้นขึ้นรถบัส</div></li>
+        <li><div><b>ขึ้นบัส</b> 950 ไป Woodlands MRT (เชื่อม TEL) · CW1/170X ไป Kranji · CW2/170 ไป Queen Street แล้วแตะบัตรตอนขึ้น</div></li>
+        <li><div><b>ลงที่ Woodlands Checkpoint ผ่าน ตม. สิงคโปร์</b> นักท่องเที่ยวต่างชาติใช้ช่องอัตโนมัติ (automated lane) ได้</div></li>
+        <li><div><b>ขึ้นบัสสายเดิมต่อ</b> แตะบัตรอีกครั้งแล้วไปลงปลายทาง</div></li>
+      </ol>
+    </div>
+    <div class="card"><h3>ขากลับ JB (กลางคืน)</h3>
+      <ol class="steps">
+        <li><div>ขึ้นบัสข้ามแดนในสิงคโปร์ → ลงที่ Woodlands Checkpoint ผ่าน ตม. ขาออก</div></li>
+        <li><div>ขึ้นบัสต่อ → ลงที่ JB CIQ ผ่าน ตม. ขาเข้ามาเลเซีย (ส่ง MDAC แล้ว)</div></li>
+        <li><div>เดินกลับโรงแรม 10–15 นาที</div></li>
+      </ol>
+    </div>
+    <div class="card"><h3>สายรถข้ามแดน</h3>
+      <table class="stack"><thead><tr><th>สาย</th><th>ฝั่งสิงคโปร์</th><th>ค่ารถ (ประมาณ)</th><th>เที่ยวสุดท้ายขากลับ</th></tr></thead><tbody>
+        <tr><td><b>950</b></td><td>Woodlands Temp Int (MRT Woodlands)</td><td>คิดตามระยะทาง ราว S$2–2.50</td><td>23:45 จาก Woodlands · ศ. หลัง 17:00 / ส. / อา. จอดที่ JB Checkpoint (เดินถึงโรงแรม)</td></tr>
+        <tr><td><b>CW1</b> · <b>170X</b></td><td>Kranji MRT</td><td>CW1 S$2.60 · 170X ราว S$2.50</td><td>CW1 ราว 23:30</td></tr>
+        <tr><td><b>CW2</b> · <b>170</b></td><td>Queen Street (Bugis)</td><td>CW2 S$4.80 · ขาจาก JB RM4.80</td><td>CW2 วิ่ง 24 ชม. หลัง 23:00 มาทุก ~45 นาที</td></tr>
+      </tbody></table>
+      <p class="warn">Causeway Link (CW) เลิกรับเงินสดตั้งแต่ 1 ต.ค. 2026 ใช้บัตร Visa/Mastercard แบบแตะหรือ ManjaLink · ตารางรถเปลี่ยนได้ ให้เช็กในแอปก่อนออก</p>
+    </div>
+    <div class="card"><h3>ช่วงไหนแน่น</h3>
+      <p>เช้าวันธรรมดา 05:00–08:30 ขาเข้าสิงคโปร์แน่นมาก · เย็นวันศุกร์และคืนวันอาทิตย์ขาเข้า JB มักแน่น ให้เผื่อเวลาข้ามแดน 1–2 ชม. ในวันเหล่านี้</p>
+    </div>
+    <div class="card"><h3>ของห้ามพก/ข้อควรระวัง</h3>
+      <p>บุหรี่ไฟฟ้า (vape) ผิดกฎหมายในสิงคโปร์และโทษหนัก · ไม่มีสิทธิ์ซื้อบุหรี่ปลอดภาษีเข้าสิงคโปร์ · พกพาสปอร์ตติดตัวตลอด · ถ่ายรูปในพื้นที่ด่านไม่ได้</p>
+    </div>
+  </div>
+
+  <div class="gsec" data-g="money">
+    <h2>เงิน & งบประมาณ</h2>
+    <div class="card"><h3>แปลงเงินเร็วๆ</h3>
+      <div class="conv">
+        <label>จำนวน<input id="cvAmt" type="number" inputmode="decimal" value="10"></label>
+        <label>สกุลเงิน<select id="cvCur"><option value="SGD">SGD (สิงคโปร์)</option><option value="MYR">MYR (ริงกิต)</option></select></label>
+        <label>เรท 1 SGD = บาท<input id="rS" type="number" inputmode="decimal" step="0.01"></label>
+        <label>เรท 1 MYR = บาท<input id="rM" type="number" inputmode="decimal" step="0.01"></label>
+      </div>
+      <div class="out" id="cvOut">–</div>
+      <p class="lbl">เรทตั้งต้นช่วงต้น ธ.ค. 2026: 1 SGD ≈ 25.6 บาท · 1 MYR ≈ 8.2 บาท แก้เป็นเรทจริงในแอปธนาคารได้ เครื่องจะจำค่าที่แก้ไว้</p>
+    </div>
+    <div class="card"><h3>งบต่อคนต่อวัน (ประมาณการ)</h3>
+      <p class="lbl">ไม่รวมตั๋วเครื่องบิน ที่พัก ตั๋วคอนเสิร์ต ตั๋ว Mandai ที่ซื้อแล้ว และค่าช้อปปิ้ง/merch</p>
+      <div class="scroll"><table id="budget"></table></div>
+    </div>
+    <div class="card"><h3>วิธีจัดการเงิน (แนะนำ)</h3>
+      <ol class="steps">
+        <li><div><b>บัตรเดบิตท่องเที่ยวแบบหลายสกุลเงิน</b> (เช่น YouTrip หรือบัตร travel ของธนาคารไทย) แลก SGD และ MYR ไว้ในแอปตอนเรทดี ใช้รูดในร้านและแตะ MRT/บัสได้ ทำคนละใบ</div></li>
+        <li><div><b>สแกน QR ด้วยแอปธนาคารไทย</b> จ่ายร้านที่มี NETS QR (สิงคโปร์) และ DuitNow QR (มาเลเซีย) ได้ผ่านระบบ QR ข้ามประเทศ เช็กก่อนว่าแอปธนาคารของคุณรองรับ</div></li>
+        <li><div><b>เงินสดสำรองเล็กน้อย</b> ประมาณ S$50 กับ RM200–300 ต่อคน (ใบย่อย) สำหรับฮอว์กเกอร์ ตลาดกลางคืน และร้านเล็กใน JB</div></li>
+        <li><div><b>บัตรเครดิต 1 ใบสำรอง</b> แยกเก็บคนละที่กับบัตรหลัก · เปิดการใช้งานต่างประเทศไว้ก่อนออกเดินทาง</div></li>
+        <li><div><b>เวลารูดบัตรให้เลือกจ่ายเป็นสกุลเงินท้องถิ่น</b> (SGD/MYR) อย่าให้เครื่องแปลงเป็นบาทเอง เพราะเรทมักแย่กว่า</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="gsec" data-g="net">
+    <h2>อินเทอร์เน็ตที่ใช้ได้ทั้ง 2 ประเทศ</h2>
+    <div class="opt">
+      <div class="card"><b>1. eSIM แบบหลายประเทศ (ไทย+สิงคโปร์+มาเลเซีย)</b><span class="rec">แนะนำ</span>
+        <p>ซื้อออนไลน์ เช่นใน Trip.com/Klook เลือกแพ็กที่ระบุว่าครอบคลุม Singapore + Malaysia ติดตั้งตั้งแต่อยู่ไทย พอเครื่องลงที่ Senai ก็ใช้ได้เลย ข้ามแดนแล้วยังใช้ต่อได้โดยไม่ต้องเปลี่ยนอะไร ราคามักถูกกว่าโรมมิ่ง</p>
+        <p class="lbl">มือถือต้องรองรับ eSIM และไม่ล็อกเครือข่าย (กด *#06# แล้วดูว่ามีเลข EID)</p></div>
+      <div class="card"><b>2. แพ็กโรมมิ่งของค่ายไทย</b>
+        <p>เช่น AIS eSIM2Fly แบบ Multi-Country โซนเอเชีย (เริ่ม 399 บาท) ครอบคลุมทั้งสิงคโปร์และมาเลเซีย สมัครในแอปของค่าย เหมาะกับคนที่ไม่อยากติดตั้ง eSIM แยก ค่ายอื่นก็มีแพ็กเอเชียแบบคล้ายกัน ให้เช็กในแอป</p>
+        <p class="lbl">ระวังแพ็กที่ระบุแค่ประเทศเดียว เพราะจะใช้ข้ามแดนไม่ได้</p></div>
+      <div class="card"><b>3. ซิมการ์ดที่สนามบิน</b>
+        <p>ไม่แนะนำสำหรับทริปนี้ เพราะซิมมาเลเซียกับซิมสิงคโปร์มักใช้ได้เฉพาะประเทศของตัวเอง หรือคิดค่าโรมมิ่งแพง</p></div>
+    </div>
+    <div class="card"><h3>ตั้งค่าก่อนบิน</h3>
+      <ol class="steps">
+        <li><div>ติดตั้ง eSIM 1 วันก่อนเดินทาง ตั้งเป็น "สายข้อมูล" และเปิด Data Roaming เฉพาะสาย eSIM</div></li>
+        <li><div>ซิมไทยตัวเดิม: ปิด Data Roaming ไว้ แต่เปิดสายรับ SMS เพื่อรับ OTP ธนาคาร</div></li>
+        <li><div>ใช้ราว 5–10 GB ต่อคนสำหรับ 5 วันก็พอสำหรับ Maps, Grab และอัปรูป ถ้าไลฟ์หรืออัปวิดีโอคอนเสิร์ตเยอะ ให้เลือกแพ็กไม่จำกัด</div></li>
+        <li><div>ดาวน์โหลดแผนที่ออฟไลน์ของ Google Maps (Singapore + Johor Bahru) และแคปหน้า SGAC/MDAC/ตั๋วไว้ เผื่อสัญญาณหลุดในสนามที่คนเยอะ</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:10px;min-height:44px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.fc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:grid;align-content:start}
+.fc .pic{width:100%}
+.fc .in{padding:10px 12px 12px;display:grid;gap:2px}
+.fc h3{font-size:17px;font-weight:600}
+.fc .mn{font-size:14px;color:var(--red)}
+.fc .mt{font-size:12px;color:var(--soft)}
+.must{font-size:11px;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;justify-self:start}
+.pgrid{display:grid;gap:12px}
+</style>
+<section class="view" data-view="food">
+  <h2 style="font-size:24px;margin-bottom:10px">ร้านอาหาร & คาเฟ่</h2>
+  <input id="q" type="search" placeholder="ค้นหา เช่น bolo, bagel, หมูแดง" aria-label="ค้นหาร้าน">
+  <div class="chips" id="fchips"></div>
+  <div class="fgrid" id="flist"></div>
+  <p class="lbl" style="margin-top:12px">รูปจาก Wikimedia Commons (ภาพเมนูประเภทเดียวกัน ไม่ใช่ภาพจากร้านโดยตรง) · ถ้ารูปโหลดไม่ขึ้นจะแสดงภาพวาดแทน · ภาพของร้านจริงกด "ดูรูปจริง" ในการ์ด</p>
+</section>
+
+<section class="view" data-view="photo">
+  <h2 style="font-size:24px;margin-bottom:6px">จุดถ่าย cityscape & landscape</h2>
+  <p class="lbl" style="margin-bottom:12px">กลาง ธ.ค. พระอาทิตย์ตกราว 19:00 · golden hour ประมาณ 18:15–19:00 · blue hour ประมาณ 19:10–19:35 · ช่วงบ่ายมักมีฝน</p>
+  <div class="pgrid" id="plist"></div>
+</section>
+
+<style>
+#clist{display:grid;gap:14px}
+#clist ul{list-style:none;margin:0;padding:0}
+#clist label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;min-height:44px;cursor:pointer}
+#clist input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+#clist input:checked+span{text-decoration:line-through;color:var(--soft)}
+#prog{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:8px 0 14px}
+#prog i{display:block;height:100%;background:var(--red);width:0}
+.src{columns:2 260px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+</style>
+<section class="view" data-view="check">
+  <h2 style="font-size:24px">เช็กลิสต์</h2>
+  <div class="lbl" id="progtxt"></div>
+  <div id="prog"><i></i></div>
+  <div id="clist"></div>
+  <p class="lbl">ติ๊กแล้วเครื่องนี้จะจำไว้</p>
+</section>
+
+<section class="view" data-view="sources">
+  <h2 style="font-size:24px;margin-bottom:10px">แหล่งข้อมูล</h2>
+  <p class="lbl">เวลาเดินทางในแผนเป็นค่าประมาณ ให้กด "นำทาง" เพื่อดูเวลาล่าสุด · สิงคโปร์และมาเลเซียเวลาเร็วกว่าไทย 1 ชม. · ข้อมูลอัปเดตถึงกลาง ธ.ค. 2026</p>
+  <ul class="src">
+    <li><a href="https://weverse.io/bts/notice/40721" target="_blank" rel="noopener">Weverse: BTS THE CITY ARIRANG Singapore</a></li>
+    <li><a href="https://littlebigreddot.com/bts-singapore-national-stadium-december-2026/" target="_blank" rel="noopener">National Stadium & Feel Alive Zone</a></li>
+    <li><a href="https://www.littlebigreddot.com/bts-the-city-arirang-national-gallery-singapore-tickets-december-2026/" target="_blank" rel="noopener">National Gallery: Art Trail</a></li>
+    <li><a href="https://www.nationalgallery.sg/visit" target="_blank" rel="noopener">National Gallery: เวลาเปิด</a></li>
+    <li><a href="https://mandai.com/en/adventure.html" target="_blank" rel="noopener">Mandai: เวลาเปิด</a></li>
+    <li><a href="https://www.mandai.com/en/plan-your-visit/getting-to-and-around/getting-to-mandai-wildlife-reserve.html" target="_blank" rel="noopener">Mandai: รถ M2</a></li>
+    <li><a href="https://landtransportguru.net/bus950/" target="_blank" rel="noopener">Bus 950</a></li>
+    <li><a href="https://thesmartlocal.com/read/causeway-link-bus-guide/" target="_blank" rel="noopener">Causeway Link: ค่ารถ & ไม่รับเงินสด</a></li>
+    <li><a href="https://www.simplygo.com.sg/terms-conditions" target="_blank" rel="noopener">SimplyGo: ค่าธรรมเนียมบัตรต่างประเทศ</a></li>
+    <li><a href="https://publictransportguide.com/singapore-mrt-ticket-prices-2026/" target="_blank" rel="noopener">ค่า MRT 2026</a></li>
+    <li><a href="https://blog.wego.com/mdac/" target="_blank" rel="noopener">MDAC</a></li>
+    <li><a href="https://www.ica.gov.sg/about-ica/news-and-publications/media-room/advancing-the-next-chapter-of-the-new-clearance-concept-(ncc)" target="_blank" rel="noopener">ICA: automated lanes</a></li>
+    <li><a href="https://www.ais.th/consumers/lifestyle/blog/esim2fly-asia-packages" target="_blank" rel="noopener">AIS eSIM2Fly เอเชีย</a></li>
+    <li><a href="https://www.trip.com/things-to-do/detail/45893619/" target="_blank" rel="noopener">eSIM SG/MY/TH (Trip.com)</a></li>
+    <li><a href="https://duitnow.my/Cross-Border/index.html" target="_blank" rel="noopener">DuitNow QR ข้ามประเทศ</a></li>
+    <li><a href="https://my.trip.com/guide/transport/how-to-get-from-senai-international-airport-to-johor-bahru-city.html" target="_blank" rel="noopener">Senai → JB</a></li>
+    <li><a href="https://thesmartlocal.com/read/pasar-karat-jb/" target="_blank" rel="noopener">Pasar Karat</a></li>
+    <li><a href="https://eatbook.sg/palates-and-bagels/" target="_blank" rel="noopener">Palates & Bagels</a></li>
+    <li><a href="https://thesmartlocal.com/read/cafes-in-jb/" target="_blank" rel="noopener">Mollie Makes</a></li>
+    <li><a href="https://eatbook.sg/hiap-joo-bakery/" target="_blank" rel="noopener">Hiap Joo Bakery</a></li>
+    <li><a href="https://www.timeout.com/singapore/news/bar-cicheti-by-the-cicheti-group-to-bid-farewell-after-seven-years-100125" target="_blank" rel="noopener">Bar Cicheti ปิดถาวร</a></li>
+    <li><a href="https://www.wrs.com.sg/en/visit/" target="_blank" rel="noopener">Mandai: Bird Paradise รับคนเข้าสุดท้าย 17:00</a></li>
+    <li><a href="https://eatbook.sg/hua-mui-jb/" target="_blank" rel="noopener">Restoran Hua Mui</a></li>
+    <li><a href="https://eatbook.sg/kam-long-ah-zai-curry-fish-head/" target="_blank" rel="noopener">Kam Long Ah Zai</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sultan_Ibrahim_Building" target="_blank" rel="noopener">Sultan Ibrahim Building</a></li>
+    <li><a href="https://www.nomadotravel.app/en/attractions/tiong-bahru" target="_blank" rel="noopener">Tiong Bahru</a></li>
+    <li><a href="https://mothership.sg/2026/01/swee-choon-jalan-besar-open-daily/" target="_blank" rel="noopener">Swee Choon เปิดทุกวัน</a></li>
+    <li><a href="https://mothership.sg/2026/09/fare-adjustment-2026/" target="_blank" rel="noopener">ค่า MRT/บัสขึ้น 26 ธ.ค. 2026</a></li>
+    <li><a href="https://online.ktmb.com.my/Home/ShuttleFAQ" target="_blank" rel="noopener">KTM Shuttle Tebrau: ค่าตั๋ว</a></li>
+    <li><a href="https://thesmartlocal.com/read/grab-cross-border-taxis-sg-jb/" target="_blank" rel="noopener">Grab ข้ามแดน</a></li>
+    <li><a href="https://www.stomp.sg/trending-now/we-booked-taxi-singapore-jb-grab-heres-what-happened" target="_blank" rel="noopener">ราคา Grab ข้ามแดนจริง</a></li>
+    <li><a href="https://www.grab.com/global/airport-rides/changi-airport/" target="_blank" rel="noopener">Grab Changi → เมือง</a></li>
+    <li><a href="https://cj.my/163715/rts-link-simulation-moves-to-woodlands-on-wednesday-16-december" target="_blank" rel="noopener">RTS Link เปิด ก.พ. 2027</a></li>
+    <li><a href="https://www.timeout.com/singapore/things-to-do/the-pinnacle-duxton-skybridge" target="_blank" rel="noopener">Pinnacle@Duxton Skybridge</a></li>
+  </ul>
+</section>
+
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-radius:22px 22px 0 0;max-width:680px;margin:0 auto}
+@media(min-width:1100px){.sheet .box{left:300px}}
+.sheet .art .pic{width:100%}
+.sheet .in{padding:14px 16px 24px;display:grid;gap:10px}
+.sheet h2{font-size:24px}
+.sheet .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+.kv{display:grid;grid-template-columns:7em 1fr;gap:6px 10px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.menu{background:var(--tint);border-radius:14px;padding:10px 12px}
+.menu b{font-family:Kanit;font-weight:600;color:var(--red)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="scrim" data-close></div><div class="box"><button class="close" type="button" data-close aria-label="ปิด">×</button><div id="shBody"></div></div></div>
+
+<nav class="tabs" aria-label="แถบหลัก">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
+  <a href="#d17" data-t="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>แผนรายวัน</a>
+  <a href="#go" data-t="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></svg>คู่มือ</a>
+  <a href="#food" data-t="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>ร้าน</a>
+  <a href="#check" data-t="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>เตรียมตัว</a>
+</nav>
+
+<script>
+{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const D=(q,m)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+(m||'transit');
+const IG=t=>'https://www.instagram.com/explore/tags/'+encodeURIComponent(t)+'/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- illustrations ---------- */
+const A={
+bolobun:`<rect width="200" height="140" fill="#ffe7c2"/><ellipse cx="100" cy="112" rx="70" ry="12" fill="#fff"/><path d="M42 104 Q46 50 100 46 Q154 50 158 104Z" fill="#eba340"/><g stroke="#c27a17" stroke-width="2" fill="none"><path d="M58 70 L140 96M66 58 L150 84M48 86 L120 108M80 50 L156 72M60 96 L140 60M80 104 L152 72M48 80 L110 52"/></g><rect x="84" y="60" width="34" height="18" rx="3" fill="#fff3a8" transform="rotate(-8 100 70)"/>`,
+wanton:`<rect width="200" height="140" fill="#fde2d6"/><path d="M30 64 H170 Q166 120 100 124 Q34 120 30 64Z" fill="#fff"/><path d="M30 64 H170" stroke="#c8102e" stroke-width="5"/><g stroke="#f0c25a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M50 76 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M48 86 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0"/></g><g fill="#c8102e"><rect x="60" y="56" width="26" height="10" rx="2" transform="rotate(-12 73 61)"/><rect x="88" y="52" width="26" height="10" rx="2"/></g><g fill="#f9e7c4"><ellipse cx="128" cy="60" rx="14" ry="9"/><ellipse cx="146" cy="68" rx="12" ry="8"/></g><path d="M118 70 q6 -6 4 -12" stroke="#5aa34a" stroke-width="4"/><g stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"><path d="M120 24 L170 72"/><path d="M132 20 L176 66"/></g>`,
+affogato:`<rect width="200" height="140" fill="#2b1a14"/><path d="M64 70 H136 L128 124 H72Z" fill="#f5efe8" opacity=".25" stroke="#f5efe8" stroke-width="2"/><path d="M76 96 H124 L120 124 H80Z" fill="#6b3a1f"/><g><path d="M100 34 L128 58 L100 86 L72 58Z" fill="#f6eedf"/><path d="M100 34 L128 58 L100 58Z" fill="#fff"/><path d="M72 58 L100 58 L100 86Z" fill="#e6d8c0"/><path d="M100 58 L128 58 L100 86Z" fill="#efe4d0"/></g><path d="M150 24 Q146 50 108 62" stroke="#5a2e14" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="146" y="14" width="22" height="16" rx="3" fill="#f5efe8"/>`,
+milktea:`<rect width="200" height="140" fill="#f4ead9"/><path d="M70 38 H130 L124 126 H76Z" fill="#fff" stroke="#d8c8ae" stroke-width="2"/><path d="M72 62 H128 L124 126 H76Z" fill="#d9b48a"/><rect x="66" y="30" width="68" height="10" rx="4" fill="#3a2a20"/><rect x="96" y="8" width="6" height="26" fill="#3a2a20"/><path d="M92 92 q8 -14 16 0 q-8 10 -16 0z" fill="#6f8f4a"/><path d="M100 90 v10" stroke="#6f8f4a" stroke-width="2"/>`,
+latte:`<rect width="200" height="140" fill="#eadccb"/><ellipse cx="100" cy="112" rx="62" ry="14" fill="#fff"/><path d="M56 62 H144 Q142 108 100 110 Q58 108 56 62Z" fill="#fff"/><path d="M144 72 q22 0 18 18 q-4 12 -20 8" stroke="#fff" stroke-width="7" fill="none"/><ellipse cx="100" cy="64" rx="42" ry="10" fill="#b77a45"/><path d="M100 72 C88 62 84 56 92 54 C97 53 100 58 100 60 C100 58 103 53 108 54 C116 56 112 62 100 72Z" fill="#f7ead8"/>`,
+filter:`<rect width="200" height="140" fill="#e6efe9"/><path d="M68 28 H132 L110 66 H90Z" fill="#fff" stroke="#bfcfc5" stroke-width="2"/><rect x="88" y="66" width="24" height="6" fill="#bfcfc5"/><path d="M72 76 H128 L122 126 H78Z" fill="#fff" opacity=".6" stroke="#bfcfc5" stroke-width="2"/><path d="M76 100 H124 L122 126 H78Z" fill="#6b3a1f"/><path d="M100 72 v20" stroke="#6b3a1f" stroke-width="3" stroke-dasharray="3 4"/>`,
+iced:`<rect width="200" height="140" fill="#dfe6ec"/><path d="M72 26 H128 L122 128 H78Z" fill="#fff" opacity=".7" stroke="#9fb0bd" stroke-width="2"/><path d="M75 50 H125 L122 128 H78Z" fill="#3a1f12"/><g fill="#e8f2f8" opacity=".9"><rect x="82" y="52" width="16" height="16" rx="3" transform="rotate(12 90 60)"/><rect x="102" y="62" width="16" height="16" rx="3" transform="rotate(-10 110 70)"/><rect x="88" y="78" width="15" height="15" rx="3"/></g><rect x="108" y="10" width="5" height="60" fill="#c8102e" transform="rotate(10 110 40)"/>`,
+bagel:`<rect width="200" height="140" fill="#f6ead6"/><ellipse cx="100" cy="112" rx="70" ry="12" fill="#fff"/><ellipse cx="100" cy="88" rx="58" ry="26" fill="#c98a3a"/><path d="M46 80 H154" stroke="#7fb24a" stroke-width="8"/><path d="M50 74 H150" stroke="#f08a6a" stroke-width="7"/><ellipse cx="100" cy="64" rx="56" ry="22" fill="#d99a48"/><ellipse cx="100" cy="62" rx="14" ry="6" fill="#a76a24"/><g fill="#fff7e6"><circle cx="70" cy="58" r="2"/><circle cx="80" cy="52" r="2"/><circle cx="122" cy="54" r="2"/><circle cx="134" cy="62" r="2"/><circle cx="92" cy="72" r="2"/><circle cx="116" cy="72" r="2"/></g>`,
+charsiu:`<rect width="200" height="140" fill="#fde6d2"/><ellipse cx="100" cy="84" rx="80" ry="40" fill="#fff"/><ellipse cx="78" cy="84" rx="40" ry="24" fill="#fbf7ef"/><g fill="#b81d2b"><rect x="104" y="58" width="44" height="12" rx="3" transform="rotate(8 126 64)"/><rect x="104" y="72" width="44" height="12" rx="3" transform="rotate(8 126 78)"/></g><g fill="#a5612a"><rect x="102" y="88" width="40" height="12" rx="3"/><rect x="100" y="98" width="36" height="9" fill="#f3d27a"/></g><g fill="#6fae5a"><ellipse cx="60" cy="100" rx="10" ry="4"/><ellipse cx="72" cy="106" rx="10" ry="4"/></g>`,
+hokkien:`<rect width="200" height="140" fill="#fff1cf"/><ellipse cx="100" cy="84" rx="80" ry="40" fill="#fff"/><g stroke="#e9b949" stroke-width="5" fill="none" stroke-linecap="round"><path d="M44 84 q12 -12 24 0 t24 0 t24 0 t24 0 t20 0"/><path d="M52 96 q12 -12 24 0 t24 0 t24 0 t24 0"/><path d="M56 72 q12 -12 24 0 t24 0 t24 0 t24 0"/></g><g fill="#f08a5a"><path d="M118 62 q16 -6 22 6 q-12 4 -22 -6z"/><path d="M70 98 q16 -6 22 6 q-12 4 -22 -6z"/></g><circle cx="146" cy="96" r="9" fill="#8fd15a"/><circle cx="146" cy="96" r="5" fill="#cbec98"/>`,
+roastnoodle:`<rect width="200" height="140" fill="#fde2d6"/><ellipse cx="100" cy="86" rx="80" ry="38" fill="#fff"/><g stroke="#f0c25a" stroke-width="4" fill="none"><path d="M40 88 q10 -10 20 0 t20 0 t20 0"/><path d="M44 98 q10 -10 20 0 t20 0 t20 0"/></g><g fill="#b81d2b"><rect x="104" y="64" width="40" height="11" rx="3"/><rect x="106" y="78" width="40" height="11" rx="3"/></g><g><rect x="104" y="94" width="14" height="12" fill="#f3d27a"/><rect x="104" y="94" width="14" height="4" fill="#a5612a"/><rect x="122" y="94" width="14" height="12" fill="#f3d27a"/><rect x="122" y="94" width="14" height="4" fill="#a5612a"/><rect x="140" y="94" width="14" height="12" fill="#f3d27a"/><rect x="140" y="94" width="14" height="4" fill="#a5612a"/></g>`,
+froyo:`<rect width="200" height="140" fill="#fbe3ec"/><path d="M60 64 H140 L130 128 H70Z" fill="#fff" stroke="#e7b9c9" stroke-width="2"/><path d="M62 64 Q70 34 100 30 Q132 34 138 64Z" fill="#fffdf8"/><path d="M72 52 Q100 40 128 52" stroke="#e7d9d0" stroke-width="3" fill="none"/><g fill="#d81b3d"><circle cx="78" cy="56" r="6"/><circle cx="118" cy="48" r="6"/></g><g fill="#4a5bd1"><circle cx="96" cy="44" r="4"/><circle cx="130" cy="58" r="4"/><circle cx="104" cy="58" r="4"/></g><path d="M70 60 q10 8 20 0 q10 8 20 0 q10 8 20 0" stroke="#7a4a22" stroke-width="3" fill="none"/><rect x="72" y="82" width="56" height="18" fill="#c8102e" opacity=".85"/>`,
+banana:`<rect width="200" height="140" fill="#fff1d0"/><path d="M36 108 L56 58 H150 L164 108Z" fill="#8a5124"/><path d="M56 58 H150 L146 66 H60Z" fill="#5a3214"/><path d="M60 66 H146 L160 106 H42Z" fill="#b8763a"/><g fill="#e3b06a"><circle cx="80" cy="86" r="3"/><circle cx="112" cy="80" r="3"/><circle cx="132" cy="92" r="3"/><circle cx="96" cy="96" r="3"/></g><path d="M150 40 Q176 50 172 78 Q160 58 138 50Z" fill="#ffd23f" stroke="#c9a12a" stroke-width="2"/>`,
+dimsum:`<rect width="200" height="140" fill="#f3e6d0"/><ellipse cx="100" cy="98" rx="78" ry="26" fill="#c99a55"/><ellipse cx="100" cy="88" rx="74" ry="24" fill="#e3c08a"/><g stroke="#b98b4a" stroke-width="2"><path d="M30 92 Q100 120 170 92"/></g><g><path d="M52 86 Q56 60 74 60 Q92 60 94 86Z" fill="#fbf2e2"/><path d="M60 64 q14 -8 28 0" stroke="#e8dcc6" stroke-width="2" fill="none"/><path d="M104 86 Q104 64 122 62 Q140 64 140 86Z" fill="#f5c46b"/><circle cx="122" cy="62" r="5" fill="#f08a2a"/><path d="M112 70 H134" stroke="#e0a44a" stroke-width="2"/></g>`,
+satay:`<rect width="200" height="140" fill="#e9f2da"/><path d="M20 110 Q100 70 180 108 Q100 128 20 110Z" fill="#5c9a3c"/><g stroke="#c7a46b" stroke-width="3"><path d="M30 96 L170 60"/><path d="M34 108 L172 74"/></g><g fill="#9a4b22"><ellipse cx="64" cy="87" rx="10" ry="7"/><ellipse cx="86" cy="81" rx="10" ry="7"/><ellipse cx="108" cy="75" rx="10" ry="7"/><ellipse cx="70" cy="99" rx="10" ry="7"/><ellipse cx="92" cy="93" rx="10" ry="7"/><ellipse cx="114" cy="88" rx="10" ry="7"/></g><ellipse cx="150" cy="104" rx="22" ry="10" fill="#fff"/><ellipse cx="150" cy="101" rx="18" ry="6" fill="#c9782a"/>`,
+brunch:`<rect width="200" height="140" fill="#fff0de"/><ellipse cx="100" cy="88" rx="82" ry="40" fill="#fff"/><g fill="#e8b35a"><ellipse cx="72" cy="94" rx="30" ry="9"/><ellipse cx="72" cy="84" rx="30" ry="9"/><ellipse cx="72" cy="74" rx="30" ry="9"/></g><path d="M58 66 q14 -6 28 0 l-4 6 h-20z" fill="#f7e9b0"/><ellipse cx="130" cy="78" rx="22" ry="16" fill="#fff"/><circle cx="130" cy="78" r="9" fill="#ffb020"/><g fill="#c8443a"><rect x="110" y="98" width="40" height="7" rx="3"/><rect x="114" y="106" width="36" height="6" rx="3"/></g><g fill="#3b82c4"><circle cx="160" cy="72" r="4"/><circle cx="166" cy="80" r="4"/></g>`,
+pasta:`<rect width="200" height="140" fill="#fde7dc"/><ellipse cx="100" cy="86" rx="80" ry="38" fill="#fff"/><g stroke="#f2cf72" stroke-width="5" fill="none"><ellipse cx="100" cy="82" rx="40" ry="20"/><ellipse cx="100" cy="82" rx="28" ry="13"/><ellipse cx="100" cy="82" rx="14" ry="6"/></g><g fill="#d93a2b"><circle cx="82" cy="70" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="118" cy="70" r="5"/></g><path d="M92 92 q10 -12 20 0 q-10 6 -20 0z" fill="#3f8f3a"/>`,
+dessert:`<rect width="200" height="140" fill="#e9f5f0"/><path d="M34 72 H166 Q160 124 100 126 Q40 124 34 72Z" fill="#fff"/><ellipse cx="100" cy="72" rx="66" ry="12" fill="#f6fbf8"/><g fill="#dff3ea" opacity=".95"><rect x="56" y="64" width="16" height="12" rx="3"/><rect x="76" y="70" width="16" height="12" rx="3"/><rect x="126" y="68" width="16" height="12" rx="3"/></g><circle cx="100" cy="56" r="20" fill="#fffaf0"/><circle cx="122" cy="62" r="14" fill="#f3d9a6"/><path d="M84 50 q6 -8 12 0" stroke="#fff" stroke-width="3" fill="none"/><g fill="#6f8f4a"><path d="M96 36 q4 -10 10 -4 q-4 6 -10 4z"/></g>`,
+waffle:`<rect width="200" height="140" fill="#fbf0dc"/><rect x="44" y="70" width="112" height="44" rx="10" fill="#e3a54a"/><g stroke="#c4862c" stroke-width="3"><path d="M44 84 H156M44 98 H156M66 70 V114M88 70 V114M110 70 V114M132 70 V114"/></g><circle cx="86" cy="60" r="18" fill="#fffaf0"/><circle cx="114" cy="58" r="16" fill="#fff3b0"/><path d="M70 70 q30 14 60 -6" stroke="#f0d34a" stroke-width="4" fill="none"/><g fill="#c8102e"><circle cx="130" cy="44" r="5"/></g>`,
+plane:`<rect width="200" height="140" fill="#cfe3f6"/><circle cx="160" cy="30" r="14" fill="#fff4c8"/><g fill="#fff"><ellipse cx="50" cy="104" rx="30" ry="8"/><ellipse cx="150" cy="116" rx="26" ry="7"/></g><g transform="translate(100 66) rotate(-14)" fill="#c8102e"><rect x="-54" y="-8" width="108" height="16" rx="8"/><path d="M-10 -6 L22 -42 L32 -42 L14 -6Z"/><path d="M-10 6 L22 42 L32 42 L14 6Z"/><path d="M-54 -8 L-66 -26 L-56 -26 L-40 -8Z"/><g fill="#fff"><circle cx="-24" cy="-1" r="2.5"/><circle cx="-14" cy="-1" r="2.5"/><circle cx="-4" cy="-1" r="2.5"/><circle cx="6" cy="-1" r="2.5"/><circle cx="16" cy="-1" r="2.5"/></g></g>`,
+hotel:`<rect width="200" height="140" fill="#ffe1e4"/><rect x="58" y="22" width="84" height="108" fill="#fff" stroke="#e7b5bc" stroke-width="2"/><rect x="58" y="22" width="84" height="18" fill="#c8102e"/><text x="100" y="35" text-anchor="middle" font-family="Kanit,sans-serif" font-size="11" fill="#fff">BELLLO</text><g fill="#f4c6cc">${Array.from({length:12},(_,i)=>`<rect x="${68+(i%3)*24}" y="${48+Math.floor(i/3)*18}" width="16" height="10"/>`).join('')}</g><rect x="90" y="114" width="20" height="16" fill="#8a0019"/><rect x="20" y="126" width="160" height="4" fill="#c9a4a9"/>`,
+border:`<rect width="200" height="140" fill="#ffe9c9"/><rect x="0" y="112" width="200" height="28" fill="#8b8b8b"/><path d="M0 124 H200" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/><rect x="118" y="30" width="70" height="40" fill="#fff" stroke="#b9a07a" stroke-width="2"/><path d="M112 30 L194 30 L184 18 L122 18Z" fill="#c8102e"/><rect x="128" y="70" width="8" height="42" fill="#b9a07a"/><rect x="170" y="70" width="8" height="42" fill="#b9a07a"/><g><rect x="14" y="74" width="96" height="42" rx="8" fill="#ffd23f"/><rect x="22" y="82" width="74" height="14" rx="3" fill="#bfe1f5"/><circle cx="36" cy="116" r="8" fill="#333"/><circle cx="92" cy="116" r="8" fill="#333"/></g>`,
+shophouse:`<rect width="200" height="140" fill="#fff4f4"/><g><rect x="10" y="40" width="46" height="90" fill="#e8a33a"/><rect x="56" y="30" width="46" height="100" fill="#c8102e"/><rect x="102" y="44" width="46" height="86" fill="#2f8f8a"/><rect x="148" y="36" width="46" height="94" fill="#f1d3a1"/></g><g fill="#fff">${[18,40,64,86,110,132,156,178].map((x,i)=>`<rect x="${x-4}" y="${(i<2?54:i<4?44:i<6?58:50)}" width="10" height="16"/>`).join('')}</g><g fill="#171214"><rect x="24" y="100" width="18" height="30"/><rect x="70" y="100" width="18" height="30"/><rect x="116" y="100" width="18" height="30"/><rect x="162" y="100" width="18" height="30"/></g><rect y="90" width="200" height="5" fill="#5d5357" opacity=".4"/>`,
+chtemple:`<rect width="200" height="140" fill="#ffe7c2"/><rect x="50" y="70" width="100" height="60" fill="#c8102e"/><path d="M28 72 Q100 46 172 72 Q176 64 168 62 Q100 36 32 62 Q24 64 28 72Z" fill="#3a6b4a"/><path d="M60 50 Q100 30 140 50 L134 56 Q100 40 66 56Z" fill="#3a6b4a"/><rect x="86" y="92" width="28" height="38" fill="#7a0010"/><g fill="#ffd23f"><circle cx="100" cy="82" r="5"/><ellipse cx="66" cy="100" rx="7" ry="9"/><ellipse cx="134" cy="100" rx="7" ry="9"/></g>`,
+glasstemple:`<rect width="200" height="140" fill="#20123a"/><g><path d="M70 130 V96 H130 V130Z" fill="#7a5bd8"/><path d="M76 96 L80 76 H120 L124 96Z" fill="#9a7bf0"/><path d="M82 76 L86 58 H114 L118 76Z" fill="#b9a0ff"/><path d="M88 58 L92 42 H108 L112 58Z" fill="#d6c8ff"/><circle cx="100" cy="36" r="6" fill="#ffd23f"/></g><g fill="#fff"><path d="M44 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/><path d="M152 64 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M146 26 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g><g fill="#3dd6c8" opacity=".7"><rect x="78" y="104" width="8" height="8"/><rect x="96" y="104" width="8" height="8"/><rect x="114" y="104" width="8" height="8"/></g>`,
+mall:`<rect width="200" height="140" fill="#e8eefc"/><rect x="34" y="30" width="132" height="100" fill="#fff" stroke="#b9c5e6" stroke-width="2"/><g fill="#cdd8f5">${Array.from({length:15},(_,i)=>`<rect x="${44+(i%5)*24}" y="${40+Math.floor(i/5)*20}" width="18" height="14"/>`).join('')}</g><rect x="84" y="104" width="32" height="26" fill="#9fb2e6"/><g><path d="M140 98 h22 l-3 30 h-16z" fill="#c8102e"/><path d="M146 98 q5 -10 10 0" stroke="#c8102e" stroke-width="2" fill="none"/><path d="M118 108 h18 l-2 22 h-14z" fill="#6a3df0"/></g>`,
+market:`<rect width="200" height="140" fill="#160d24"/><path d="M0 30 Q100 50 200 30" stroke="#ffd23f" stroke-width="1.5" fill="none"/><g fill="#ffd23f">${[20,50,80,110,140,170].map(x=>`<circle cx="${x}" cy="${36+Math.sin(x/30)*4}" r="4"/>`).join('')}</g><g><path d="M14 70 H74 L66 56 H22Z" fill="#c8102e"/><rect x="18" y="70" width="52" height="40" fill="#2c1a3e"/><path d="M80 70 H140 L132 56 H88Z" fill="#2f8f8a"/><rect x="84" y="70" width="52" height="40" fill="#2c1a3e"/><path d="M146 70 H198 L190 56 H154Z" fill="#e8a33a"/><rect x="150" y="70" width="46" height="40" fill="#2c1a3e"/></g><g fill="#ff9a4a" opacity=".85"><circle cx="34" cy="94" r="5"/><circle cx="48" cy="94" r="5"/><circle cx="100" cy="92" r="6"/><circle cx="170" cy="94" r="5"/></g><rect y="110" width="200" height="30" fill="#0b0612"/>`,
+jewel:`<rect width="200" height="140" fill="#2a0a10"/><path d="M12 136 Q100 -6 188 136Z" fill="#3d1018" stroke="#ff8a98" stroke-width="1.5"/><g stroke="#ff8a98" stroke-width=".6" opacity=".5" fill="none"><path d="M40 136 Q100 16 160 136"/><path d="M66 136 Q100 34 134 136"/><path d="M26 110 H174"/><path d="M46 80 H154"/><path d="M70 52 H130"/></g><ellipse cx="100" cy="30" rx="12" ry="4" fill="#ff4560"/><rect x="91" y="32" width="18" height="100" fill="#ff4560" opacity=".75"/><rect x="96" y="32" width="8" height="100" fill="#ffd0d6" opacity=".7"/><ellipse cx="100" cy="132" rx="28" ry="5" fill="#ff4560" opacity=".6"/><g fill="#1f6b3d"><circle cx="44" cy="124" r="12"/><circle cx="64" cy="118" r="10"/><circle cx="140" cy="120" r="11"/><circle cx="160" cy="126" r="10"/></g>`,
+gallery:`<rect width="200" height="140" fill="#b3001b"/><circle cx="168" cy="28" r="12" fill="#ffd2a6"/><g fill="#fff3f3"><rect x="20" y="66" width="150" height="56"/><path d="M12 66 H178 L170 56 H20Z"/><path d="M110 56 Q130 26 150 56Z"/><rect x="126" y="20" width="8" height="12"/></g><g fill="#b3001b">${[30,48,66,84,102,120,138,156].map(x=>`<rect x="${x}" y="74" width="7" height="44"/>`).join('')}</g><rect y="122" width="200" height="18" fill="#5a000e"/>`,
+museum:`<rect width="200" height="140" fill="#190b2b"/><g fill="#ff4560" opacity=".35"><path d="M100 60 L60 0 L74 0Z"/><path d="M100 60 L140 0 L126 0Z"/></g><g fill="#f6e9ff"><rect x="40" y="76" width="120" height="50"/><path d="M60 76 Q100 26 140 76Z"/><rect x="94" y="30" width="12" height="16"/></g><g fill="#a98bff" opacity=".9">${[50,68,86,104,122,140].map(x=>`<rect x="${x}" y="84" width="8" height="38"/>`).join('')}</g><path d="M60 76 Q100 26 140 76" stroke="#ff4560" stroke-width="3" fill="none"/><rect y="126" width="200" height="14" fill="#0b0612"/>`,
+bridge:`<rect width="200" height="140" fill="#1b2a5c"/><g fill="#2c3f7a"><rect x="10" y="30" width="18" height="60"/><rect x="32" y="44" width="14" height="46"/><rect x="150" y="26" width="16" height="64"/><rect x="170" y="40" width="20" height="50"/></g><rect y="90" width="200" height="50" fill="#0f1a3c"/><path d="M20 92 Q100 40 180 92" stroke="#ff2a45" stroke-width="5" fill="none"/><path d="M20 92 H180" stroke="#ff2a45" stroke-width="4"/><g stroke="#ff2a45" stroke-width="2">${[40,60,80,100,120,140,160].map(x=>`<line x1="${x}" y1="92" x2="${x}" y2="${92-Math.sqrt(Math.max(0,1-((x-100)/80)**2))*52}"/>`).join('')}</g><g fill="#ff2a45" opacity=".45"><rect x="40" y="104" width="120" height="3"/><rect x="60" y="114" width="80" height="3"/></g>`,
+skyline:`<rect width="200" height="140" fill="#ffb27a"/><circle cx="150" cy="70" r="20" fill="#ffe2b8"/><g fill="#5a1426"><rect x="20" y="58" width="16" height="62"/><rect x="40" y="40" width="20" height="80"/><rect x="64" y="66" width="14" height="54"/><path d="M90 120 L94 62 H104 L106 120Z"/><path d="M112 120 L116 58 H126 L128 120Z"/><path d="M134 120 L138 62 H148 L150 120Z"/><path d="M84 58 Q120 50 156 54 L156 60 H84Z"/></g><rect y="118" width="200" height="22" fill="#3a0b18"/>`,
+supertree:`<rect width="200" height="140" fill="#2a1450"/><g fill="#ff4560" opacity=".3"><circle cx="70" cy="36" r="30"/><circle cx="140" cy="24" r="34"/></g><g fill="#140a26"><rect x="64" y="50" width="8" height="80"/><path d="M44 38 L92 38 L76 54 L60 54Z"/><rect x="134" y="38" width="9" height="92"/><path d="M110 22 L166 22 L148 40 L128 40Z"/><rect x="34" y="78" width="6" height="52"/><path d="M20 70 L54 70 L44 80 L30 80Z"/><rect x="166" y="72" width="6" height="58"/><path d="M152 64 L186 64 L176 74 L162 74Z"/></g><g fill="#ff6b80"><circle cx="50" cy="40" r="2"/><circle cx="86" cy="40" r="2"/><circle cx="116" cy="24" r="2"/><circle cx="160" cy="24" r="2"/></g><path d="M68 54 V60 M138 40 V46" stroke="#a98bff" stroke-width="3"/>`,
+barrage:`<rect width="200" height="140" fill="#3b1a6e"/><rect width="200" height="80" fill="#d7263d" opacity=".55"/><circle cx="54" cy="84" r="16" fill="#ffd2a6"/><g fill="#1a0c22"><path d="M120 92 L124 60 H132 L134 92Z"/><path d="M140 92 L144 56 H152 L154 92Z"/><path d="M160 92 L164 60 H172 L174 92Z"/><path d="M116 56 Q146 50 178 54 L178 58 H116Z"/></g><rect y="92" width="200" height="48" fill="#1a0c22"/><g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="66" cy="118" r="10"/><circle cx="100" cy="118" r="10"/><path d="M66 118 L78 102 H92 L100 118 M78 102 L84 118 L66 118 M88 96 H94"/></g><path d="M150 30 L170 18 L176 36Z" fill="#ffd23f"/><path d="M170 36 q-10 20 -40 40" stroke="#fff" stroke-width="1" fill="none"/>`,
+skybridge:`<rect width="200" height="140" fill="#cfe3f6"/><g fill="#e8eef5" stroke="#9fb0bd" stroke-width="1.5">${[20,50,80,110,140,170].map(x=>`<rect x="${x-10}" y="28" width="20" height="112"/>`).join('')}</g><rect x="8" y="24" width="186" height="8" fill="#6b8fa3"/><rect x="8" y="72" width="186" height="5" fill="#9fb0bd"/><g fill="#7fb24a"><circle cx="40" cy="22" r="5"/><circle cx="96" cy="22" r="5"/><circle cx="150" cy="22" r="5"/></g><g fill="#9fb0bd">${Array.from({length:18},(_,i)=>`<rect x="${14+(i%6)*30}" y="${44+Math.floor(i/6)*30}" width="12" height="6"/>`).join('')}</g>`,
+stadium:`<rect width="200" height="140" fill="#140a1e"/><circle cx="168" cy="26" r="11" fill="#f5ecec"/><path d="M16 124 Q100 22 184 124Z" fill="#2c1640" stroke="#a98bff" stroke-width="1.5"/><g stroke="#a98bff" stroke-width=".7" opacity=".6" fill="none"><path d="M44 124 Q100 46 156 124"/><path d="M72 124 Q100 70 128 124"/><line x1="100" y1="73" x2="100" y2="124"/></g><g fill="#ff4560" opacity=".5"><path d="M100 74 L76 0 L88 0Z"/><path d="M100 74 L118 0 L130 0Z"/></g><rect y="124" width="200" height="16" fill="#0b0612"/>`,
+bird:`<rect width="200" height="140" fill="#dff3e4"/><g fill="#3f8f5a"><path d="M0 140 Q40 70 90 140Z"/><path d="M120 140 Q170 60 200 140Z"/></g><g transform="translate(104 70)"><ellipse cx="0" cy="10" rx="24" ry="30" fill="#ff7a9a"/><path d="M8 -12 Q20 -40 6 -50 Q-6 -40 2 -16" fill="#ff7a9a"/><circle cx="6" cy="-48" r="8" fill="#ff7a9a"/><path d="M12 -48 Q26 -46 22 -36 L14 -42Z" fill="#1a1a1a"/><circle cx="7" cy="-50" r="1.6" fill="#111"/><g stroke="#e0506e" stroke-width="3"><line x1="-6" y1="38" x2="-8" y2="62"/><line x1="6" y1="38" x2="10" y2="62"/></g></g>`,
+owl:`<rect width="200" height="140" fill="#0e1424"/><circle cx="160" cy="28" r="12" fill="#f5ecec"/><path d="M0 112 Q60 96 120 104 T200 100 V140 H0Z" fill="#1d2a1a"/><rect x="40" y="104" width="120" height="6" rx="3" fill="#4a3320"/><g transform="translate(100 74)"><ellipse cx="0" cy="6" rx="26" ry="30" fill="#6b4a2b"/><path d="M-20 -18 L-14 -34 L-6 -20Z M20 -18 L14 -34 L6 -20Z" fill="#6b4a2b"/><circle cx="-10" cy="-6" r="10" fill="#ffd24d"/><circle cx="10" cy="-6" r="10" fill="#ffd24d"/><circle cx="-10" cy="-6" r="4" fill="#111"/><circle cx="10" cy="-6" r="4" fill="#111"/><path d="M-3 4 L0 10 L3 4Z" fill="#e8a33a"/><ellipse cx="0" cy="18" rx="14" ry="12" fill="#8c6a44"/></g>`,
+orchard:`<rect width="200" height="140" fill="#1c1030"/><g fill="#3a2550"><rect x="0" y="40" width="50" height="100"/><rect x="150" y="30" width="50" height="110"/></g><path d="M50 140 L80 60 H120 L150 140Z" fill="#2a1a3d"/><g fill="#ffd23f">${Array.from({length:14},(_,i)=>`<circle cx="${60+i*6}" cy="${50+(i%2)*4}" r="2"/>`).join('')}</g><path d="M100 30 L118 72 H82Z" fill="#2f8f5a"/><path d="M100 52 L122 96 H78Z" fill="#2f8f5a"/><rect x="96" y="96" width="8" height="14" fill="#6b4a2b"/><g fill="#ff4560"><circle cx="94" cy="66" r="3"/><circle cx="108" cy="80" r="3"/><circle cx="90" cy="88" r="3"/></g><path d="M100 22 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z" fill="#ffd23f"/>`,
+mrt:`<rect width="200" height="140" fill="#e9f0f6"/><rect x="0" y="112" width="200" height="6" fill="#8b8b8b"/><rect x="24" y="52" width="152" height="58" rx="16" fill="#fff" stroke="#9fb0bd" stroke-width="2"/><rect x="24" y="92" width="152" height="8" fill="#9d5b25"/><g fill="#bfe1f5"><rect x="38" y="62" width="26" height="20" rx="3"/><rect x="72" y="62" width="26" height="20" rx="3"/><rect x="106" y="62" width="26" height="20" rx="3"/><rect x="140" y="62" width="26" height="20" rx="3"/></g>`,
+army:`<rect width="200" height="140" fill="#2a1450"/><g fill="#a98bff" opacity=".35"><circle cx="40" cy="30" r="20"/><circle cx="160" cy="40" r="26"/></g><rect x="92" y="78" width="16" height="50" rx="6" fill="#111"/><circle cx="100" cy="60" r="30" fill="#f3eaff" opacity=".95"/><circle cx="100" cy="60" r="30" fill="none" stroke="#111" stroke-width="5"/><g fill="#ff4560"><circle cx="40" cy="110" r="3"/><circle cx="160" cy="100" r="3"/><circle cx="30" cy="70" r="2"/></g>`
+};
+const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=640';
+const FPage=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.pic'))t.style.visibility='hidden'},true);
+const AIMG={mrt:'Tel-Woodlands-Platform.jpg',plane:'HS-BBY.jpg',border:'Johor-Singapore_Causeway_20240817_082257.jpg',bus:'(SGP-Singapore)_Causeway_Link_MAL-JQT455_CW1_2024-03-08.jpg',hotel:'Downtown_Johor_Bahru,_Malaysia.jpg',skyline:'Marina_Bay_Sands_and_the_skyline_of_the_Central_Business_District,_Singapore,_at_night_-_20120723.jpg',stadium:'Singapore_Sports_Hub.jpg',jewel:'Rain_Vortex_Night_Jewel_Changi_Feb23_R16_06856.jpg',supertree:'Supertrees_by_night.jpg',barrage:'Sunset_from_Marina_barrage_(8111528196).jpg',bird:'Bird_Paradise_entrance.jpg',owl:'Night_Safari,_Singapore_(47735377252).jpg',orchard:'Orchard_Road_Christmas_Light_Up_2025.jpg',shophouse:'Tan_Hiok_Nee_Street.jpg',mall:'Johor_Bahru_City_Square,_Malaysia.jpg',market:'Karat_Market.JPG'};
+const pic=(k,img,lbl)=>{const f=img||AIMG[k]||AIMG.skyline;return `<span class="pic"><span class="ph">${esc(lbl||'')}</span><img src="${FP(f)}" alt="${esc(lbl||'')}" loading="lazy" referrerpolicy="no-referrer"></span>`};
+const ppic=p=>pic(p.a,p.img,p.n);
+const art=(k,lbl)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${esc(lbl||'ภาพประกอบ')}">${A[k]||A.skyline}</svg>`;
+
+/* ---------- places ---------- */
+const P={
+huamui:{img:'Kaya_toast,_Yinzo_Kopi,_Ipoh,_Malaysia_with_cup_of_coffee.jpg',n:'Restoran Hua Mui',a:'brunch',cat:'อาหาร',area:'JB',menu:'ร้านไหหลำเก่าแก่ตั้งแต่ปี 1946 · Hainanese Chicken Chop (ราว RM22), ขนมปังสังขยาเนย (ราว RM3), เยลลี่นม jeli susu',addr:'131 Jalan Trus (หัวมุม Jalan Dhoby) · เดินจากโรงแรมได้',hrs:'ราว 8:00/8:30–17:00/17:30 ทุกวัน (แต่ละแหล่งต่างกันเล็กน้อย) · บวก service charge',q:'Restoran Hua Mui 131 Jalan Trus Johor Bahru'},
+kamlong:{img:'Fish_head_curry_peranakan_z.JPG',n:'Kam Long Ah Zai Curry Fish Head',a:'hokkien',cat:'อาหาร',area:'JB',must:0,menu:'แกงหัวปลาหม้อดินร้านดังของ JB เปิดมาตั้งแต่ปี 1983 กินกับข้าวสวย',addr:'74 Jalan Wong Ah Fook · เดินจากโรงแรมได้',hrs:'ราว 8:00–16:00/16:30 (บางแหล่งบอกปิดวันจันทร์ · ของหมดอาจปิดก่อน)',q:'Kam Long Ah Zai Curry Fish Head 74 Jalan Wong Ah Fook'},
+sultanbldg:{img:'Sultan_Ibrahim_Building_-_JB.jpg',n:'Sultan Ibrahim Building (Bukit Timbalan)',a:'museum',area:'JB',menu:'อาคารยุคอาณานิคมผสมศิลปะมลายูบนเนิน Bukit Timbalan สร้างเสร็จปี 1940 · เข้าไปข้างในไม่ได้ แต่เดินรอบบริเวณและถ่ายวิวจากเนินได้',addr:'Jalan Bukit Timbalan · เดินจาก Jalan Dhoby ราว 10–15 นาที (ขึ้นเนิน)',q:'Sultan Ibrahim Building Johor Bahru',photo:'ถ่ายหอคอยช่วง golden hour–blue hour · ใช้เลนส์กว้างจากด้านล่างให้หอคอยดูสูง'},
+tiongbahru:{img:'19_Tiong_Bahru_Road_-_2022-08-14.jpg',n:'Tiong Bahru (ตึก Art Deco + ตลาด)',a:'shophouse',area:'SG',menu:'แฟลตยุค 1930 สไตล์ Streamline Moderne มุมโค้ง บันไดวน หน้าต่างกลม · Tiong Bahru Market ชั้น 2 เป็นศูนย์อาหารราคาท้องถิ่น',addr:'TEL Havelock หรือ EWL Tiong Bahru · ถนน Seng Poh Rd, Moh Guan Terrace, Eng Hoon St, Chay Yan St',hrs:'เดินได้ตลอด (ตลาดอาหารคึกคักช่วงเช้า–บ่าย)',q:'Tiong Bahru Estate Moh Guan Terrace',photo:'บันไดวนด้านหลังตึกบน Chay Yan St · ถ่ายเส้นโค้งตึกตอนแดดเฉียงช่วงบ่าย'},
+sweechoon:{img:'HarGau.jpg',n:'Swee Choon Tim Sum',a:'dimsum',cat:'อาหาร',area:'SG',menu:'ติ่มซำเจ้าดังตั้งแต่ปี 1962 ราคาไม่แรง · หมั่นโถวลาวา, Mee Sua Kueh, ฮะเก๋า',addr:'183–191 Jalan Besar',hrs:'ตั้งแต่ ม.ค. 2026 เปิดทุกวัน 7:00–2:00 (ศ.–ส. ถึง 4:00)',q:'Swee Choon Tim Sum Restaurant Jalan Besar'},
+jalanbesar:{img:'Edificio_en_Jalan_Besar,_125,_Singapur,_2023-08-17,_DD_11.jpg',n:'ตึกแถว Jalan Besar → Lavender',a:'shophouse',area:'SG',menu:'ตึกแถวสีพาสเทลลวดลายปูนปั้นแบบ Late Shophouse เหมาะกับ street photo',addr:'Jalan Besar ถึง Lavender St',q:'Jalan Besar shophouses Singapore',photo:'ถ่ายหน้าตึกตรงๆ แบบสมมาตร และจับคนเดินผ่านแบบ street'},
+belllo:{img:'Downtown_Johor_Bahru,_Malaysia.jpg',n:'Belllo Hotel JB Central',a:'hotel',area:'JB',addr:'21 Jalan Meldrum, Johor Bahru',hrs:'เช็กอิน 14:00 · เช็กเอาต์ 12:00',q:'Belllo Hotel JB Central'},
+ciq:{img:'Johor_Bahru_CIQ.jpg',n:'JB CIQ (Bangunan Sultan Iskandar)',a:'border',area:'JB',addr:'ติด JB Sentral เดินจากโรงแรมราว 10–15 นาที',q:'Bangunan Sultan Iskandar CIQ Johor Bahru'},
+senai:{img:'Senai_International_Airport.jpg',n:'Senai International Airport',a:'plane',area:'JB',addr:'Senai, Johor',q:'Senai International Airport'},
+palates:{img:'Bagel_and_salmon.jpg',n:'Palates & Bagels by T.A.M',a:'bagel',cat:'คาเฟ่',area:'JB',menu:'เบเกิลไส้แน่น มีให้เลือกกว่า 20 แบบ ร้านตกแต่งโทนวินเทจ',addr:'10 Jalan Dhoby, Bandar JB',hrs:'8:00–18:00',q:'Palates & Bagels by T.A.M Jalan Dhoby',ig:'palatesandbagels'},
+mollie:{img:'Latte_art_on_cappuccino_(Unsplash).jpg',n:'Mollie Makes',a:'dessert',cat:'ของหวาน',area:'JB',menu:'ของหวานจีนแบบโมเดิร์น เช่น Oh Yeah Mollie! (วุ้นมะพร้าว+ไอศกรีม) และชิโอปัง',addr:'30 Jalan Dhoby, Bandar JB',hrs:'11:00–20:00',q:'Mollie Makes 30 Jalan Dhoby Johor Bahru'},
+tanhioknee:{img:'Tan_Hiok_Nee_Street.jpg',n:'Jalan Tan Hiok Nee & Jalan Dhoby',a:'shophouse',area:'JB',menu:'ตึกแถวเก่า Red House สตรีทอาร์ต',addr:'ย่านเมืองเก่า เดินจากโรงแรมได้',q:'Jalan Tan Hiok Nee Johor Bahru',photo:'แสงเฉียงช่วงเช้าและก่อนแดดหมด ถ่ายแบบ street photography'},
+karat:{img:'Karat_Market.JPG',n:'Pasar Karat (Bazar Karat)',a:'market',cat:'อาหาร',area:'JB',menu:'สตรีทฟู้ดและของมือสอง ไม้ย่างราคาถูก',addr:'ปี 2026 มีแผนย้ายไป Jalan Syed Mohamed Mufti ให้เช็กตำแหน่งล่าสุดใน Maps',hrs:'อ.–อา. 18:00–02:00 (ปิดวันจันทร์)',q:'Bazar Karat Johor Bahru'},
+hiapjoo:{img:'Banana_cake_slices.jpg',n:'Hiap Joo Bakery',a:'banana',cat:'ของฝาก',area:'JB',menu:'เค้กกล้วยอบเตาไม้ฟืน ร้านเปิดมาตั้งแต่ปี 1919',addr:'13 Jalan Tan Hiok Nee',hrs:'ราว 7:30–16:30 (บางแหล่งบอกว่าปิดวันอาทิตย์) · ของมักหมดเร็ว',q:'Hiap Joo Bakery 13 Jalan Tan Hiok Nee',ig:'hiapjoobakery'},
+hockchiang:{img:'Three_dim_sum_in_steamer_basket.jpg',n:'Hock Chiang Hin Dim Sum',a:'dimsum',cat:'อาหาร',area:'JB',menu:'ติ่มซำร้อนๆ เป็นมื้อเช้า',addr:'เดินจากโรงแรมไม่ถึง 1 นาที',hrs:'เช็กใน Maps',q:'Hock Chiang Hin Dim Sum Johor Bahru'},
+bevc:{img:'Caffe_Latte_cup.jpg',n:'Bev C\'afe',a:'latte',cat:'คาเฟ่',area:'JB',menu:'กาแฟและเค้กในตึกแถวเก่า',addr:'54 Jalan Tan Hiok Nee',hrs:'10:00–18:00',q:'Bev C cafe 54 Jalan Tan Hiok Nee'},
+dearborn:{img:'Banana_on_pancake.jpg',n:'Dearborn @ New Bahru',a:'brunch',cat:'อาหารเช้า',area:'SG',menu:'อาหารเช้าทั้งวัน เช่น แพนเค้ก ไข่ และ granola',addr:'46 Kim Yam Rd #03-04 · เดินจาก TEL Great World ราว 10 นาที',hrs:'เช็กใน Maps',q:'Dearborn New Bahru 46 Kim Yam Road'},
+pout:{img:'Latte_art_heart_Garden_Caffé_Portugal_20190118.jpg',n:'POUT Rooftop Cafe',a:'latte',cat:'คาเฟ่',area:'SG',must:1,menu:'กาแฟบนดาดฟ้าชั้น 6 เห็นวิวเมืองย่าน Clarke Quay',addr:'50 South Bridge Rd #06-00',hrs:'จ.–ศ. 8:30–17:00 · ปิด ส.–อา.',q:'POUT Rooftop Cafe 50 South Bridge Road',photo:'ใช้แนวหลังคานำสายตาไปหากลุ่มตึก CBD',ig:'poutrooftopcafe'},
+jiji:{img:'Wanton_mee.jpg',n:'Ji Ji Wanton Noodle',a:'wanton',cat:'อาหาร',area:'SG',menu:'บะหมี่เกี๊ยวกับหมูแดง สูตรตั้งแต่ปี 1965',addr:'Hong Lim Market & Food Centre #02-48/49',hrs:'9:30–15:00, 17:00–19:00 · ปิดวันพฤหัส',q:'Ji Ji Wanton Noodle Specialist Hong Lim'},
+aifokato:{img:'Espresso_Affogato.JPG',n:'AiFOKATO',a:'affogato',cat:'ของหวาน',area:'SG',must:1,menu:'affogato เจลาโต้ทรงเพชร ราดเอสเปรสโซ (เป็นไวรัล)',addr:'คาเฟ่ 97 Amoy St ชั้น 2 · คีออสก์ 111 Telok Ayer St',hrs:'คาเฟ่ราว 10:30–21:00 (ศ.–ส. ถึง 22:30)',q:'AiFOKATO 97 Amoy Street',ig:'aifokato'},
+chagee:{img:'Pagoda_Street_Chinatown_Singapore.jpg',n:'CHAGEE Pagoda House',a:'milktea',cat:'คาเฟ่',area:'SG',must:1,menu:'ชานมจัสมินและชาดอกไม้ มี merch เฉพาะสาขา',addr:'45–51 Pagoda St, Chinatown',hrs:'9:00–22:30',q:'CHAGEE Pagoda House Singapore'},
+gallery:{img:'National_Gallery_Singapore_City_Hall_Wing.jpg',n:'National Gallery Singapore',a:'gallery',area:'SG',menu:'BTS POP-UP: ARIRANG (merch) + Pop after Pop Art Trail',addr:'1 St Andrew\'s Rd',hrs:'10:00–19:00 · รับคนเข้าสุดท้าย 18:30 · Art Trail สำหรับชาวต่างชาติ S$35',q:'National Gallery Singapore'},
+bridges:{img:'Cavenagh_Bridge_and_The_Fullerton_Hotel_Singapore_at_night_-_20120629.jpg',n:'สะพาน Anderson / Cavenagh',a:'bridge',area:'SG',menu:'เปิดไฟสีแดง Arirang ทุกคืนตั้งแต่ 8–22 ธ.ค.',addr:'ริมแม่น้ำสิงคโปร์ หน้า Fullerton',q:'Cavenagh Bridge Singapore',photo:'ช่วง blue hour วางกล้องบนราวสะพาน ตั้งชัตเตอร์ 1–2 วินาที'},
+museum:{img:'National_Museum_Singapore.jpg',n:'National Museum of Singapore',a:'museum',area:'SG',menu:'ไฟตกแต่งหน้าอาคารธีม BTS + Dance Mirror',addr:'93 Stamford Rd',hrs:'ไฟเปิด 19:30–24:00 (16–23 ธ.ค.)',q:'National Museum of Singapore'},
+satay:{img:'LauPaSat_Satay.JPG',n:'Satay by the Bay',a:'satay',cat:'อาหาร',area:'SG',menu:'สะเต๊ะและอาหารฮอว์กเกอร์ริมอ่าว',addr:'Gardens by the Bay (ฝั่ง Bay South)',hrs:'เช็กใน Maps',q:'Satay by the Bay'},
+supertree:{img:'Supertrees_by_night.jpg',n:'Supertree Grove',a:'supertree',area:'SG',menu:'โชว์ BTS THE CITY Light & Music 21:35 (12–22 ธ.ค.) · Garden Rhapsody 19:45/20:45',addr:'Gardens by the Bay',hrs:'ดูฟรีจากจุดชมรอบนอก · ถ้าจะเข้าไปดูใกล้ๆ ใน Supertree Grove ต้องมีตั๋ว Christmas Wonderland',q:'Supertree Grove Gardens by the Bay',photo:'ใช้มุมกว้าง 0.5x มองขึ้นจากด้านล่าง ถ่ายวิดีโอ 4K แล้วตัดเฟรมออกมาเป็นภาพนิ่ง'},
+bolo:{img:'Pineapple_Bun_with_Butter_inside.jpg',n:'Champion Bolo Bun',a:'bolobun',cat:'คาเฟ่',area:'SG',menu:'ขนมปังสับปะรดอบใหม่ สอดเนยแผ่นเย็นๆ',addr:'92 Tanjong Pagar Rd',hrs:'จ.–ศ. 10:00–19:00 · ส.–อา. 8:30–19:00 (ควรเช็กวันหยุด)',q:'Champion Bolo Bun 92 Tanjong Pagar Road',ig:'championbolobun'},
+pinnacle:{img:'Pinnacle@Duxton_Sky_Bridge_(7501883976).jpg',n:'Pinnacle@Duxton Skybridge',a:'skybridge',area:'SG',menu:'สกายบริดจ์ชั้น 50 เห็นย่าน CBD และท่าเรือ',addr:'Block 1G Cantonment Rd · ซื้อตั๋วที่ชั้นล่าง',hrs:'ประมาณ 9:00–21:00 · ค่าเข้าราว S$5–6 · ปิดเมื่อฝนตก',q:'Pinnacle@Duxton Skybridge',photo:'แดดแรงให้ใช้ฟิลเตอร์ CPL ตัดแสงสะท้อนกระจก และใช้เลนส์เทเลแยกเลเยอร์ตึก'},
+homeground:{img:'Manual_drip_(pour-over)_coffee.jpg',n:'Homeground Coffee Roasters',a:'filter',cat:'คาเฟ่',area:'SG',menu:'กาแฟดริปและเอสเปรสโซจากเมล็ดที่ร้านคั่วเอง',addr:'15 Teo Hong Rd',hrs:'9:00–18:00',q:'Homeground Coffee Roasters 15 Teo Hong Road'},
+populus:{img:'Latte_Art_Chiang_Mai_(Unsplash).jpg',n:'The Populus Coffee & Food Co.',a:'waffle',cat:'คาเฟ่',area:'SG',menu:'วาฟเฟิลซันเดย์และบรันช์สไตล์ gastro-café',addr:'146 Neil Rd',hrs:'ราว 9:00–18:00 (บางวันเปิดถึงค่ำ)',q:'The Populus Coffee Food Co 146 Neil Road'},
+twomen:{img:'Bagel_with_cream_cheese.jpg',n:'Two Men Bagel House',a:'bagel',cat:'อาหาร',area:'SG',menu:'เบเกิลโฮมเมดไส้แน่น',addr:'Icon Village, 16 Enggor St',hrs:'จ.–ศ. 8:00–20:00 · ส.–อา. 9:00–18:00',q:'Two Men Bagel House Icon Village'},
+fookkin:{img:'Char_Siew_and_Roasted_Pork_Rice.jpg',n:'Fook Kin',a:'charsiu',cat:'อาหาร',area:'SG',menu:'ข้าวหมูแดง หมูกรอบ เป็ดย่าง',addr:'111 Killiney Rd',hrs:'11:00–14:15, 16:00–20:45',q:'Fook Kin 111 Killiney Road'},
+alchemist:{img:'Iced_Latte.jpg',n:'Alchemist (The Heeren · ตัวเลือกเสริม อยู่ในห้าง)',a:'iced',cat:'คาเฟ่',area:'SG',menu:'Iced Black และ Iced Mocha',addr:'260 Orchard Rd',hrs:'9:00–21:00',q:'Alchemist The Heeren 260 Orchard Road'},
+barrage:{img:'Sunset_from_Marina_barrage_(8111528196).jpg',n:'Marina Barrage',a:'barrage',area:'SG',menu:'สนามหญ้าบนหลังคา จุดเล่นว่าว และจุดชมพระอาทิตย์ตก',addr:'8 Marina Gardens Dr',q:'Marina Barrage',photo:'ถ่าย MBS กับ Supertrees ในเฟรมเดียว ใช้ ultrawide ตอนพระอาทิตย์ตก และ panorama ตอน blue hour'},
+jewel:{img:'Rain_Vortex_Night_Jewel_Changi_Feb23_R16_06856.jpg',n:'Jewel Changi Airport',a:'jewel',area:'SG',menu:'BTS THE CITY ARIRANG Light & Music Showcase ที่ Rain Vortex',addr:'78 Airport Blvd',hrs:'โชว์ทุกวัน 20:00 และ 21:00 (1–26 ธ.ค.)',q:'Jewel Changi Airport Rain Vortex',photo:'ถ่ายจากชั้น 4–5 ใกล้ทางเชื่อม ใช้ Long Exposure หรือ Live Photo ให้สายน้ำเนียน'},
+llao:{img:'Cup_of_Frozen_Yogurt_(15840156083).jpg',n:'llao llao (Changi T2)',a:'froyo',cat:'ของหวาน',area:'SG',must:1,menu:'โฟรเซนโยเกิร์ต Sanum ราดซอสและผลไม้',addr:'Changi Airport T2 ชั้น 2 ฝั่ง Departure',hrs:'ข้อมูลบอกว่าเปิด 24 ชม. (ควรเช็กอีกครั้ง)',q:'llaollao Changi Airport Terminal 2'},
+bird:{img:'Bird_Paradise_entrance.jpg',n:'Bird Paradise',a:'bird',area:'SG',menu:'สวนนกขนาดใหญ่ ทั้งนกฟลามิงโกและนกเงือก',addr:'Mandai Wildlife WEST',hrs:'9:00–18:00 · รับคนเข้าสุดท้าย 17:00',q:'Bird Paradise Singapore'},
+hk88:{img:'Char_siew_wan_tan_noodle.JPG',n:'88 Hong Kong Roast Meat Specialist',a:'roastnoodle',cat:'อาหาร',area:'SG',menu:'บะหมี่หมูแดงและหมูกรอบ',addr:'308 Lavender St',hrs:'10:00–22:00',q:'88 Hong Kong Roast Meat Specialist 308 Lavender Street'},
+canteen:{img:'Singapore_style_Hokkien_mee.jpg',n:'The Canteen by Enjoy',a:'hokkien',cat:'อาหาร',area:'SG',menu:'ฮกเกี้ยนหมี่ หมูแดง',addr:'383 Jalan Besar (Kam Leng Hotel)',hrs:'12:00–22:00 (สั่งรอบสุดท้าย 21:30)',q:'The Canteen by Enjoy 383 Jalan Besar'},
+apartment:{img:'Manual_drip_(pour-over)_coffee.jpg',n:'Apartment Coffee (Lavender)',a:'filter',cat:'คาเฟ่',area:'SG',menu:'กาแฟดริปจากเมล็ดคั่วอ่อน ร้านมินิมอลสีขาว',addr:'161 Lavender St #01-12 (มีอีกสาขาที่ 139 Selegie Rd)',hrs:'ราว 9:00–18:00 (สาขา Lavender เคยปิดวันพุธ)',q:'Apartment Coffee 161 Lavender Street'},
+kallang:{img:'Singapore_Sports_Hub.jpg',n:'National Stadium · Feel Alive Zone',a:'stadium',area:'SG',menu:'โซนแฟนฟรีที่ Stadium Riverside Walk มี 4 สตูดิโอ',addr:'Stadium MRT (CCL)',hrs:'Feel Alive Zone 12:00–20:00 (ลงทะเบียนในแอปก่อน) · ประตูเปิด 16:30 · โชว์ 19:00',q:'Stadium Riverside Walk Kallang',photo:'ถ่ายโดมสนามเหนือน้ำจาก Riverside Walk'},
+nightsafari:{img:'Night_Safari,_Singapore_(47735377252).jpg',n:'Night Safari',a:'owl',area:'SG',menu:'นั่งรถรางชมสัตว์ตอนกลางคืน + โชว์ Creatures of the Night',addr:'Mandai Wildlife EAST',hrs:'19:15–24:00',q:'Night Safari Singapore',photo:'ห้ามใช้แฟลช ตั้ง ISO สูงหรือใช้โหมดกลางคืน'},
+queenst:{img:'(SGP-Singapore)_Causeway_Link_MAL-JQT455_CW1_2024-03-08.jpg',n:'Queen Street Bus Terminal',a:'border',area:'SG',addr:'ใกล้ MRT Bugis เดินราว 8 นาที',q:'Queen Street Bus Terminal'},
+cicheti:{img:'Tagliatelle_ragù_bolognese_01.jpg',n:'Cicheti (Kampong Glam)',a:'pasta',cat:'อาหาร',area:'SG',menu:'พาสต้าทำสด (Bar Cicheti ปิดถาวรเมื่อ ต.ค. 2025 ร้านนี้เป็นร้านในเครือ)',addr:'52 Kandahar St',hrs:'เช็กใน Maps',q:'Cicheti 52 Kandahar Street Singapore'},
+cata:{img:'Latte_at_Doppio_Ristretto_Chiang_Mai_01_(cropped).jpg',n:'Cata Coffee',a:'latte',cat:'คาเฟ่',area:'SG',menu:'บาร์กาแฟแบบยืนดื่ม',addr:'56 Joo Chiat Pl (อยู่นอกเส้นทาง)',hrs:'พฤ.–จ. 8:00–16:00 · ปิด อ.–พ.',q:'Cata Coffee 56 Joo Chiat Place'},
+community:{img:'Three_Hearts_cappuccino.jpg',n:'The Community Coffee Bar',a:'latte',cat:'คาเฟ่',area:'SG',menu:'ยังยืนยันสาขาไม่ได้',addr:'ค้นใน Maps แล้วเลือกสาขาที่ใกล้เส้นทาง',hrs:'—',q:'The Community Coffee Bar Singapore'}
+};
+
+/* ---------- days ---------- */
+const DAYS=[
+{id:'d17',dp:'tanhioknee',date:'2026-12-17',dow:'พฤ.',num:'17',title:'JB เมืองเก่า: ร้านดังท้องถิ่น ตึกเก่า ถ่ายรูปยามเย็น',zone:'JB เดินจากโรงแรมได้ทั้งหมด ไม่ต้องนั่งรถ',route:['Senai','โรงแรม','Hua Mui','Jalan Dhoby','Tan Hiok Nee','Bukit Timbalan','Pasar Karat'],art:'shophouse',budget:'≈ RM105/คน',walk:'เดินทั้งเย็น',stops:[
+ {t:'09:30',h:'ถึงดอนเมือง อาคาร 1',d:'เช็กอิน FD510 ใช้กระเป๋าถือขึ้นเครื่องเท่านั้น ส่ง MDAC ของวันนี้ไว้แล้ว',a:'plane',tg:['move']},
+ {t:'11:55',h:'บิน DMK → JHB',d:'ถึง Senai 15:15 ตามเวลาท้องถิ่น (เร็วกว่าไทย 1 ชม.)',p:'senai',tg:['move']},
+ {t:'15:30',h:'Senai → โรงแรม',d:'เรียก Grab ราว RM40–60 ใช้เวลา 30–40 นาที ถ้าจะประหยัดให้นั่งบัส AA1 ไป JB Sentral (RM8 · ประมาณชั่วโมงละเที่ยว)',p:'belllo',dir:'Belllo Hotel JB Central',mode:'driving',tg:['move']},
+ {t:'16:15',h:'เช็กอิน Belllo Hotel',d:'วางของ แล้วออกเดินเลย ร้านแรกปิดเย็น',p:'belllo'},
+ {t:'16:40',h:'Restoran Hua Mui (ร้านไหหลำ ตั้งแต่ 1946)',d:'สั่ง Chicken Chop แบ่งกัน + kaya toast + jeli susu · ร้านปิดราว 17:00–17:30 ให้ไปตรงนี้ก่อน ถ้าไม่ทันให้ไป Palates & Bagels (ปิด 18:00) แทน',p:'huamui',tg:['food']},
+ {t:'17:30',h:'เดิน Jalan Dhoby → Jalan Tan Hiok Nee',d:'ตึกแถวเก่า Red House สตรีทอาร์ต ช่วง golden hour · แวะ Bev C\'afe หรือ Mollie Makes (ของหวาน · ปิด 20:00)',p:'tanhioknee',tg:['photo','food']},
+ {t:'18:40',h:'Sultan Ibrahim Building บนเนิน Bukit Timbalan',d:'เดินขึ้นเนิน 10–15 นาที ถ่ายอาคารและวิวเมืองช่วงพระอาทิตย์ตก–blue hour (ราว 19:00–19:30) · ถ่ายจากด้านนอก',p:'sultanbldg',tg:['photo']},
+ {t:'19:40',h:'Street photo กลางคืน ถนน Jalan Ibrahim / Jalan Wong Ah Fook',d:'ไฟร้านกาแฟเก่า ป้ายนีออน รถบนถนน ลองถ่ายชัตเตอร์ช้าให้เห็นไฟรถเป็นเส้น',a:'shophouse',dir:'Jalan Wong Ah Fook Johor Bahru',mode:'walking',tg:['photo']},
+ {t:'20:15',h:'Pasar Karat (ตลาดกลางคืน)',d:'มื้อเย็นแบบสตรีทฟู้ด ไม้ย่าง ราคาถูก และได้ภาพ street ดี (เปิดถึง 02:00 ปิดวันจันทร์) ปีนี้ตลาดมีแผนย้ายที่ ให้เช็กตำแหน่งใน Maps',p:'karat',tg:['food','photo']},
+ {t:'22:00',h:'กลับโรงแรม',d:'เตรียม SGAC ของพรุ่งนี้ แล้วชาร์จพาวเวอร์แบงก์',p:'belllo'}
+]},
+{id:'d18',dp:'gallery',date:'2026-12-18',dow:'ศ.',num:'18',title:'ริเวอร์แวลลีย์ → ไชนาทาวน์ → ซีวิค → มารีน่าเบย์ยามค่ำ',zone:'ใจกลางเมืองฝั่งใต้ของแม่น้ำ ไล่ตามเส้น TEL แล้วจบที่ Gardens by the Bay',route:['Great World','Clarke Quay','Chinatown','City Hall','Esplanade','Gardens by the Bay'],art:'gallery',budget:'≈ S$120/คน',walk:'TEL + เดิน',stops:[
+ {t:'08:45',h:'ข้ามแดน → TEL ไป Great World',d:'ออกหลังช่วงคนทำงานข้ามแดนตอนเช้า นั่งบัส 950 ไป Woodlands แล้วต่อ TEL ราว 35 นาที',p:'ciq',tg:['move']},
+ {t:'10:15',h:'Dearborn @ New Bahru',d:'บรันช์ · New Bahru เป็นหนึ่งในพาร์ทเนอร์ BTS THE CITY ลองเดินดูว่ามีกิจกรรมอะไรบ้าง',p:'dearborn',tg:['food','bts']},
+ {t:'12:00',h:'POUT Rooftop Cafe',d:'วันนี้เป็นวันเดียวที่ไปได้ เพราะร้านปิดเสาร์–อาทิตย์ · Grab ราว 10 นาที',p:'pout',tg:['food','photo']},
+ {t:'13:15',h:'Ji Ji Wanton Noodle',d:'เดินจาก Pout 5–8 นาที',p:'jiji',tg:['food']},
+ {t:'14:15',h:'AiFOKATO',d:'ของหวานที่ต้องไป เดินราว 10 นาที',p:'aifokato',tg:['food']},
+ {t:'15:00',h:'CHAGEE Pagoda House',d:'แวะซื้อชาและ merch แล้วเดินถ่ายรูปถนน Pagoda St',p:'chagee',tg:['food','photo']},
+ {t:'16:00',h:'National Gallery: POP-UP + Art Trail',d:'MRT Chinatown → City Hall หรือ Grab · มีเวลาอยู่ราว 2 ชม. ครึ่ง (รับคนเข้าสุดท้าย 18:30)',p:'gallery',tg:['bts']},
+ {t:'18:45',h:'สะพานไฟแดง ช่วง blue hour',d:'เดินจาก Padang ไป Esplanade ถ่ายย้อนไปทาง Fullerton และ MBS',p:'bridges',tg:['photo','bts']},
+ {t:'19:30',h:'National Museum: ไฟหน้าอาคาร + Dance Mirror',d:'เดินจาก Gallery ราว 12 นาที',p:'museum',tg:['bts','photo']},
+ {t:'20:15',h:'มื้อเย็น Satay by the Bay',d:'MRT ไป Gardens by the Bay ราว 25 นาที',p:'satay',dir:'Satay by the Bay',tg:['food']},
+ {t:'21:35',h:'BTS THE CITY Supertrees Light & Music',d:'โชว์ 15 นาทีพร้อมเพลง BTS ดูฟรีจากจุดชมรอบนอก',p:'supertree',tg:['bts','photo']},
+ {t:'21:55',h:'TEL ตรงไป Woodlands → บัส 950',d:'ราว 50 นาทีถึง Woodlands แล้วขึ้น 950 (เที่ยวสุดท้าย 23:45 · ศ. หลัง 17:00 จอดที่ JB Checkpoint)',warn:'คืนวันศุกร์ขาเข้า JB มักแน่น · ถ้าอยากไป Gallery Rave (18 ธ.ค. · S$78) ให้เปลี่ยนมาทำแทนช่วง 19:30–21:55',a:'mrt',dir:'Woodlands MRT Station',tg:['move']}
+]},
+{id:'d19',dp:'tiongbahru',date:'2026-12-19',dow:'ส.',num:'19',title:'ตันจงปาการ์ → เทียงบารู → Marina Barrage → Jewel',zone:'ย่านเก่าฝั่งใต้ทั้งหมดอยู่บนสาย TEL แล้วลงเขื่อนดูพระอาทิตย์ตก จบที่ Changi',route:['Outram Park','Duxton','Great World','Tiong Bahru','Gardens by the Bay','Marina Barrage','Jewel'],art:'jewel',budget:'≈ S$93/คน',walk:'TEL + เดิน + จักรยาน + DTL/EWL',stops:[
+ {t:'08:30',h:'ข้ามแดน → TEL ไป Outram Park',d:'บัส 950 ไป Woodlands แล้วต่อ TEL ราว 45 นาที',p:'ciq',tg:['move']},
+ {t:'09:45',h:'Champion Bolo Bun',d:'วันเสาร์เปิด 8:30',p:'bolo',tg:['food']},
+ {t:'10:30',h:'Pinnacle@Duxton Skybridge ชั้น 50',d:'ถ่ายเมืองมุมสูงช่วงสาย',p:'pinnacle',tg:['photo']},
+ {t:'11:15',h:'กาแฟ: Homeground หรือ The Populus',d:'เดินถึงกันได้ · ระหว่างทางถ่ายตึกแถว Duxton / Neil Rd · ถ้าหิวอีกให้ไป Two Men Bagel',p:'homeground',tg:['food','photo']},
+ {t:'12:30',h:'Fook Kin',d:'TEL Outram Park → Great World 2 สถานี แล้วเดิน 10 นาที (ร้านปิดพักหลัง 14:15)',p:'fookkin',tg:['food']},
+ {t:'13:45',h:'Tiong Bahru: เดินถ่ายตึก Art Deco',d:'เดินจาก Killiney ราว 15 นาที หรือ TEL Great World → Havelock 1 สถานี · Moh Guan Terrace, Eng Hoon St, บันไดวน Chay Yan St · พักกินของหวาน/กาแฟที่ Tiong Bahru Market หรือร้านบน Yong Siak St',p:'tiongbahru',tg:['photo','food']},
+ {t:'16:00',h:'TEL Havelock → Gardens by the Bay',d:'สายเดียวไม่ต้องเปลี่ยน ราว 10 นาที',a:'mrt',dir:'Gardens by the Bay MRT Station',tg:['move']},
+ {t:'16:30',h:'เช่าจักรยานปั่นไป Marina Barrage',d:'ใช้แอปจักรยานแบ่งปัน (เช่น Anywheel/HelloRide) ปั่นตามทางรอบนอก Bay South (ห้ามปั่นในตัวสวน)',p:'barrage',dir:'Marina Barrage',mode:'bicycling',tg:['photo']},
+ {t:'17:15',h:'Marina Barrage: พระอาทิตย์ตก ~19:00',d:'ถ่าย skyline CBD + MBS ช่วง golden hour แล้วรอ blue hour',p:'barrage',tg:['photo']},
+ {t:'19:10',h:'ปั่นกลับ คืนจักรยาน → DTL ไป Changi Airport',d:'Bayfront → Expo → Changi Airport ราว 45 นาที',a:'mrt',dir:'Jewel Changi Airport',tg:['move']},
+ {t:'20:15',h:'มื้อเย็นใน Jewel + llao llao',d:'เดินข้าม Link Bridge ไปอาคาร 2 เพื่อไป llao llao',p:'llao',tg:['food']},
+ {t:'21:00',h:'Jewel: BTS ARIRANG Light & Music Showcase',d:'โชว์ที่ Rain Vortex รอบ 21:00 ดูได้จาก Forest Valley',p:'jewel',tg:['bts','photo']},
+ {t:'21:20',h:'กลับ JB',d:'MRT ไป Woodlands ราว 1 ชม. 20 นาที แล้วขึ้น 950 (เที่ยวสุดท้าย 23:45) หรือลงที่ Kranji แล้วขึ้น CW1 (ราว 23:30)',warn:'คืนนี้มีคอนเสิร์ตรอบ 2 ให้เลี่ยงสาย Circle · ถ้าเลยเวลาเที่ยวสุดท้าย ให้ไป Queen Street แล้วขึ้น CW2 ที่วิ่ง 24 ชม.',a:'mrt',dir:'Woodlands MRT Station',tg:['move']}
+]},
+{id:'d20',dp:'kallang',date:'2026-12-20',dow:'อา.',num:'20',title:'Jalan Besar → ส่งแฟนที่สนาม → Bird Paradise + Night Safari',zone:'เช้าอยู่ย่าน Jalan Besar/Lavender ซึ่งติด Kallang แล้วคุณขึ้นเหนือไป Mandai คนเดียว',route:['Queen Street','Jalan Besar','Lavender','Stadium','Bird Paradise','Night Safari','Queen Street'],art:'stadium',budget:'≈ S$100/คน',walk:'CW2 + เดิน + Grab',stops:[
+ {t:'08:45',h:'ข้ามแดน → Queen Street',d:'นั่ง CW2 จาก JB Sentral ลงที่ Queen Street (จ่ายด้วยบัตรแตะ) แล้วเดินไป Jalan Besar ราว 15 นาที · หรือ 950 → Woodlands แล้วต่อ MRT',p:'queenst',tg:['move']},
+ {t:'10:15',h:'Swee Choon Tim Sum (มื้อสาย)',d:'ติ่มซำเจ้าดังราคาไม่แรง',p:'sweechoon',tg:['food']},
+ {t:'11:15',h:'เดินถ่ายตึกแถว Jalan Besar → Lavender',d:'ตึกแถวสีพาสเทลลวดลายปูนปั้น เดินไปทางร้านกาแฟ',p:'jalanbesar',tg:['photo']},
+ {t:'11:45',h:'Apartment Coffee (Lavender)',d:'กาแฟดริปร้านมินิมอล',p:'apartment',tg:['food']},
+ {t:'12:30',h:'88 HK Roast Meat หรือ The Canteen by Enjoy',d:'มื้อกลางวันเบาๆ ก่อนแยกกัน (ร้านอยู่ย่านเดียวกัน)',p:'hk88',tg:['food']},
+ {t:'13:15',h:'Grab → Stadium · ส่งแฟน',d:'ราว 10 นาที · แฟนเดิน Feel Alive Zone (12:00–20:00) ซื้อ merch แล้วรอประตูเปิด 16:30 (ต้องเข้าสนามภายใน 17:00) · ตกลงจุดนัดตอนกลางคืนให้ชัดก่อนแยก',p:'kallang',tg:['bts','move']},
+ {t:'13:40',h:'คุณ: Stadium → Mandai',d:'เร็วสุดคือ Grab ตรงไป Bird Paradise ราว 30 นาที (ราคาเช็กในแอป) · ถ้านั่ง MRT: CCL ไป Bishan → NSL ไป Khatib → รถ M2 รวมราว 1 ชม. 15 นาที',a:'mrt',dir:'Bird Paradise Singapore',mode:'driving',warn:'Bird Paradise รับคนเข้าสุดท้าย 17:00 และปิด 18:00 · ถ้าออกจากสนามหลัง 15:30 จะเหลือเวลาในสวนน้อยมาก',tg:['move']},
+ {t:'14:15',h:'Bird Paradise',d:'มีเวลาราว 3 ชม. ก่อนสวนปิด · ช่วงบ่ายแก่ๆ แสงนุ่ม ถ่ายนกได้สวย',p:'bird',warn:'ถ้าตั๋วเป็นแบบ open-dated ต้องลงทะเบียนวันเข้า = 20 ธ.ค. ล่วงหน้า',tg:['photo']},
+ {t:'17:45',h:'มื้อเย็นในโซน Mandai',d:'เดินจาก Bird Paradise ไปฝั่ง Night Safari กินรอเปิด',a:'owl',dir:'Night Safari Singapore',mode:'walking',tg:['food']},
+ {t:'19:15',h:'Night Safari',d:'นั่งรถรางแล้วเดินเส้นทางเดินเท้า · Creatures of the Night ต้องจองรอบออนไลน์',p:'nightsafari',tg:['photo']},
+ {t:'21:45',h:'Night Safari → Bugis',d:'M2 ไป Khatib (มีรถถึงเที่ยงคืน) → NSL ไป City Hall → EWL 1 สถานีถึง Bugis',a:'mrt',dir:'Bugis MRT Station',tg:['move']},
+ {t:'22:45',h:'นัดเจอที่ Queen Street → CW2',d:'คาดว่าคอนเสิร์ตจะจบราว 22:00–22:30 (ประมาณการ) · แฟนเดินจากสนามไป Bugis ราว 30–35 นาที เลี่ยง MRT ที่แน่นได้ · CW2 วิ่ง 24 ชม. จ่ายด้วยบัตรแตะ',p:'queenst',warn:'ถ้าข้ามแดนหลังเที่ยงคืน MDAC ต้องลงวันที่ 21 ธ.ค.',tg:['move']}
+]},
+{id:'d21',dp:'hiapjoo',date:'2026-12-21',dow:'จ.',num:'21',title:'JB ช่วงเช้า: แกงหัวปลา ขนมเก่า ถ่ายรูป → บินกลับ',zone:'เดินรอบโรงแรม แล้วออกไปสนามบิน',route:['Kam Long','Hiap Joo','Tan Hiok Nee','Bev C','โรงแรม','Senai'],art:'plane',budget:'≈ RM100/คน',walk:'เดิน + Grab',stops:[
+ {t:'08:00',h:'Kam Long Ah Zai Curry Fish Head',d:'มาตอนร้านเปิดเพื่อเลี่ยงคิว · สั่งหัวปลาเล็กแบ่งกัน 2 คน · ถ้าร้านปิด (บางแหล่งบอกหยุดวันจันทร์) ให้ไปติ่มซำ Hock Chiang Hin ข้างโรงแรมแทน',p:'kamlong',tg:['food']},
+ {t:'09:15',h:'Hiap Joo Bakery',d:'เค้กกล้วยเตาฟืนมักหมดเร็ว · ซื้อเป็นของฝาก',p:'hiapjoo',tg:['food']},
+ {t:'09:30',h:'เดินถ่ายรูป Tan Hiok Nee รอบเช้า',d:'แสงเช้าส่องหน้าตึกแถว คนยังน้อย',p:'tanhioknee',tg:['photo']},
+ {t:'10:15',h:'กาแฟปิดทริป Bev C\'afe',d:'ร้านเปิด 10:00',p:'bevc',tg:['food']},
+ {t:'11:15',h:'เก็บกระเป๋า · เช็กเอาต์ 12:00',d:'',p:'belllo'},
+ {t:'12:15',h:'Grab → Senai Airport',d:'ราว RM35–70 ใช้เวลา 30–40 นาที เผื่อรถติด',p:'senai',dir:'Senai International Airport',mode:'driving',tg:['move']},
+ {t:'13:00',h:'เช็กอิน FD511',d:'เคาน์เตอร์มักปิด 60 นาทีก่อนบิน',a:'plane',tg:['move']},
+ {t:'15:45',h:'บินกลับ JHB → DMK',d:'ถึงดอนเมือง 17:05 เวลาไทย',a:'plane',tg:['move']}
+]}
+];
+
+/* ---------- getting there: bus / MRT / Grab (key = day|time of the destination stop) ---------- */
+const XJ2S={b:['950 (หรือ 160/170X) จาก JB CIQ ข้ามไป Woodlands','ค่ารถราว S$1.6–1.9 หรือเทียบเท่าในริงกิต (แตะบัตร)','รวมด่าน 45–90 นาที'],m:['รถไฟ KTM Shuttle Tebrau จาก JB Sentral ไป Woodlands Train Checkpoint (นั่ง 5 นาที) แล้วต่อบัสหรือ Grab สั้นๆ ไปสถานี MRT · ต้องจองตั๋วล่วงหน้าที่ online.ktmb.com.my','RM5 ต่อคน','รวมด่านราว 45–60 นาที'],g:['Grab แบบข้ามแดน (เปิดตั้งแต่ พ.ค. 2026) ส่งถึงที่หมายในสิงคโปร์ หรือแท็กซี่ข้ามแดนที่ Larkin','ราว RM240–335 ต่อคัน (หาร 2 ได้)','ขึ้นกับคิวที่ด่าน']};
+const XS2J={b:['CW2 จาก Queen Street (24 ชม.) หรือ 950 จาก Woodlands Int','CW2 S$4.80 · 950 ราว S$1.6–1.9','45–90 นาทีรวมด่าน'],m:['MRT ไป Woodlands แล้วต่อ 950 (KTM ขาเข้า JB ต้องจองและรอบห่าง)','KTM ขาเข้า JB S$5','—'],g:['Grab ข้ามแดน หรือแท็กซี่ข้ามแดนที่ Ban San St (Queen Street)','Ban San → Larkin S$80 ต่อคัน · Grab ข้ามแดนราว S$80–115','ขึ้นกับคิวที่ด่าน']};
+const W=(t,g)=>({w:t,b:['ไม่ต้องนั่งรถ ระยะสั้น','—','—'],m:['ไม่มีสถานีที่ช่วยประหยัดเวลา','—','—'],g:['Grab ระยะสั้น',g,'5 นาที']});
+const GO={
+'d17|15:30':{b:['AA1 Senai Airport → JB Sentral แล้วเดินมาโรงแรม 10 นาที','RM8 ต่อคน','45–60 นาที (รถราวชั่วโมงละเที่ยว)'],m:['ไม่มีรถไฟจากสนามบิน Senai','—','—'],g:['Grab จากจุดรับรถที่สนามบิน','RM40–60 ต่อคัน','30–40 นาที']},
+'d17|16:40':W('เดินจากโรงแรมราว 8–10 นาที','RM5–8'),
+'d17|17:30':W('เดินต่อ 2–3 นาที','RM5'),
+'d17|18:40':W('เดินขึ้นเนินราว 12–15 นาที','RM5–7'),
+'d17|19:40':W('เดินลงเนินราว 10 นาที','RM5–7'),
+'d17|20:15':W('เดิน 5–10 นาที (ตลาดอาจย้ายที่ เช็กใน Maps)','RM5–8'),
+'d17|22:00':W('เดินกลับโรงแรม 10 นาที','RM5–8'),
+'d18|08:45':Object.assign({},XJ2S,{m:XJ2S.m.slice(),b:['950 จาก JB CIQ → Woodlands Int แล้วต่อ TEL ไป Great World','950 ราว S$1.6–1.9 + TEL ราว S$2.2','รวม 1 ชม. 15 นาที–1 ชม. 45 นาที']}),
+'d18|10:15':W('เดินจาก Great World ราว 10 นาที','S$7–9'),
+'d18|12:00':{b:['บัสที่วิ่งจาก River Valley Rd ไปฝั่ง Clarke Quay/Chinatown (ดูเลขสายในแอป)','ราว S$1.28','20–25 นาที'],m:['TEL Great World → Outram Park แล้วต่อ NEL 1 สถานีไป Chinatown เดิน 5 นาที','ราว S$1.28–1.38','20 นาที'],g:['Grab ระยะ ~3 กม.','ราว S$9–12','10 นาที']},
+'d18|13:15':W('เดินจาก Pout 5–8 นาที','S$6–8'),
+'d18|14:15':W('เดินราว 10 นาที','S$6–8'),
+'d18|15:00':W('เดินราว 10 นาที','S$6–8'),
+'d18|16:00':{w:'เดินได้ 20–25 นาที',b:['บัสที่วิ่ง South Bridge Rd → North Bridge Rd เช่น 2, 12, 33, 147 (เช็กเลขในแอปก่อนขึ้น)','ราว S$1.28','15–20 นาที'],m:['NEL Chinatown → Dhoby Ghaut แล้วต่อ NSL ไป City Hall','ราว S$1.28–1.38','15–20 นาที'],g:['Grab ระยะ ~2 กม.','ราว S$8–10','10 นาที']},
+'d18|18:45':W('เดินจาก Gallery 8–10 นาที','S$6–8'),
+'d18|19:30':W('เดินราว 12–15 นาที','S$7–9'),
+'d18|20:15':{b:['ไม่มีสายตรงที่สะดวก แนะนำ MRT หรือ Grab','—','—'],m:['CCL Bras Basah → Bayfront แล้วเดินข้ามสะพานไป Satay by the Bay ราว 15 นาที (หรือ NSL City Hall → Marina Bay → TEL Gardens by the Bay)','ราว S$1.38','25 นาที'],g:['Grab ระยะ ~4 กม.','ราว S$10–14','12 นาที']},
+'d18|21:35':W('เดินจาก Satay by the Bay 5 นาที','—'),
+'d18|21:55':{b:['ไปขึ้น CW2 ที่ Queen Street (Grab/MRT ไป Bugis ก่อน)','CW2 S$4.80','รวมราว 1 ชม. 30 นาที'],m:['TEL Gardens by the Bay → Woodlands สายเดียว แล้วต่อ 950','TEL ราว S$2.3 + 950 ราว S$1.6–1.9','รวม 1 ชม. 15 นาที–1 ชม. 30 นาที'],g:['Grab ข้ามแดนส่งถึงโรงแรม','ราว S$80–115 ต่อคัน','45–90 นาทีขึ้นกับด่าน']},
+'d19|08:30':Object.assign({},XJ2S,{b:['950 จาก JB CIQ → Woodlands Int แล้วต่อ TEL ไป Outram Park','950 ราว S$1.6–1.9 + TEL ราว S$2.3','รวม 1 ชม. 15 นาที–1 ชม. 45 นาที']}),
+'d19|09:45':W('เดินจาก Outram Park ราว 8 นาที','S$6–8'),
+'d19|10:30':W('เดิน 5 นาที','—'),
+'d19|11:15':W('เดิน 5–8 นาที','—'),
+'d19|12:30':{b:['ไม่มีสายตรงที่ชัดเจน ดูเลขสายในแอป','ราว S$1.28','20–25 นาที'],m:['TEL Outram Park → Great World 2 สถานี แล้วเดิน 10 นาที','ราว S$1.28','20 นาที'],g:['Grab ระยะ ~2.5 กม.','ราว S$8–11','10 นาที']},
+'d19|13:45':{w:'เดินข้ามแม่น้ำได้ราว 15 นาที',b:['ระยะสั้น ไม่จำเป็นต้องนั่งบัส','—','—'],m:['TEL Great World → Havelock 1 สถานี แล้วเดิน 8 นาที','ราว S$1.28','15 นาที'],g:['Grab ระยะ ~1.5 กม.','ราว S$6–8','5 นาที']},
+'d19|16:00':{b:['ไม่มีสายตรงที่สะดวก แนะนำ TEL','—','—'],m:['TEL Havelock → Gardens by the Bay สายเดียว','ราว S$1.38–1.48','12 นาที'],g:['Grab ระยะ ~6 กม.','ราว S$12–15','15 นาที']},
+'d19|16:30':{w:'จักรยานแบ่งปัน ปั่นราว 10–15 นาที (คิดค่าเช่าตามเวลาในแอป) · หรือเดิน 25 นาที',b:['บัส 400 วิ่งถึง Marina Barrage (เช็กเวลาในแอป)','ราว S$1.28','15 นาที'],m:['ไม่มีสถานีใกล้เขื่อน','—','—'],g:['Grab ระยะ ~2.5 กม.','ราว S$8–10','8 นาที']},
+'d19|19:10':{b:['บัส 36 จาก Marina Centre ไป Changi Airport (ต้องเดิน/ปั่นไปป้ายก่อน)','ราว S$2.0','50–60 นาที'],m:['DTL Bayfront → Expo แล้วต่อ EWL ไป Changi Airport','ราว S$1.9–2.0','45 นาที'],g:['Grab ระยะ ~20 กม.','ราว S$25–35','25 นาที']},
+'d19|20:15':W('เดินข้าม Link Bridge ไป T2 ราว 5–10 นาที','—'),
+'d19|21:00':W('เดินกลับเข้า Jewel 5–10 นาที','—'),
+'d19|21:20':{b:['บัส Transtar TS1 จาก Changi ไป JB (เช็กเวลาและราคาที่ Transtar) หรือ MRT ไป Kranji แล้วต่อ CW1','CW1 ราว S$2–2.60','รวม 1 ชม. 30 นาที–2 ชม.'],m:['MRT Changi Airport → Woodlands แล้วต่อ 950 (เที่ยวสุดท้าย 23:45)','MRT ราว S$2.5 + 950 ราว S$1.6–1.9','รวมราว 1 ชม. 45 นาที'],g:['แท็กซี่/Grab ข้ามแดนจากสนามบิน','ราว S$120 ต่อคัน','1 ชม.+ ขึ้นกับด่าน']},
+'d20|08:45':{b:['CW2 จาก JB CIQ ไป Queen Street ตรง หรือ 170 (ถูกกว่า แต่จอดหลายป้าย)','CW2 S$4.80 (หรือเทียบเท่าในริงกิต) · 170 ราวครึ่งหนึ่ง','1 ชม.–1 ชม. 30 นาที'],m:['KTM Shuttle Tebrau ไป Woodlands แล้วต่อ MRT ไป Bugis','RM5 + MRT ราว S$2.3','รวมราว 1 ชม. 15 นาที'],g:['Grab ข้ามแดน หรือแท็กซี่ที่ Larkin','RM240–335 ต่อคัน','ขึ้นกับคิวที่ด่าน']},
+'d20|10:15':{w:'เดินจาก Queen Street ราว 15 นาที',b:['ระยะสั้น เดินสะดวกกว่า','—','—'],m:['DTL Bugis → Jalan Besar 1 สถานี','ราว S$1.28','10 นาที'],g:['Grab ระยะ ~1.5 กม.','ราว S$6–8','5 นาที']},
+'d20|11:15':W('เดินออกจากร้าน','—'),
+'d20|11:45':W('เดินราว 10 นาที','S$6–8'),
+'d20|12:30':W('เดิน 5 นาที','—'),
+'d20|13:15':{b:['บัสจากย่าน Lavender ไป Stadium (ดูเลขสายในแอป)','ราว S$1.28','20 นาที'],m:['EWL Lavender → Paya Lebar แล้วต่อ CCL ไป Stadium (หรือลง Kallang แล้วเดิน 15 นาที)','ราว S$1.28','20 นาที'],g:['Grab ระยะ ~3 กม.','ราว S$8–11','10 นาที']},
+'d20|13:40':{b:['MRT ไป Ang Mo Kio แล้วต่อบัส 138 ไป Mandai (เช็กในแอป)','ราว S$2','1 ชม. 20 นาที'],m:['CCL Stadium → Bishan แล้วต่อ NSL ไป Khatib จากนั้นขึ้นรถ M2','MRT ราว S$1.9 + M2 S$2.50','1 ชม. 15 นาที'],g:['Grab ตรงไป Bird Paradise ระยะ ~20 กม.','ราว S$25–33','25–30 นาที']},
+'d20|14:15':W('ลงรถที่หน้าสวน','—'),
+'d20|17:45':W('เดินภายในโซน Mandai หรือรถรับส่งในพื้นที่','ฟรี'),
+'d20|19:15':W('เดินภายในโซน Mandai','—'),
+'d20|21:45':{b:['M2 ไป Khatib แล้วต่อ MRT (ไม่มีบัสตรงไป Bugis)','M2 S$2.50 + MRT ราว S$2.0','1 ชม.–1 ชม. 15 นาที'],m:['M2 → Khatib → NSL ไป City Hall → EWL ไป Bugis','M2 S$2.50 + MRT ราว S$2.0','1 ชม.'],g:['Grab ระยะ ~22 กม. (ช่วงดึกอาจแพงขึ้น)','ราว S$28–40','30 นาที']},
+'d20|22:45':Object.assign({},XS2J),
+'d21|08:00':W('เดินจากโรงแรมราว 8–10 นาที','RM5–7'),
+'d21|09:15':W('เดินราว 8–10 นาที','RM5–7'),
+'d21|09:30':W('อยู่ถนนเดียวกัน','—'),
+'d21|10:15':W('เดิน 1–2 นาที','—'),
+'d21|11:15':W('เดินกลับโรงแรม 10 นาที','RM5–7'),
+'d21|12:15':{b:['เดินไป JB Sentral แล้วขึ้น AA1 ไป Senai Airport','RM8 ต่อคน','45–60 นาที (ราวชั่วโมงละเที่ยว ต้องเช็กรอบ)'],m:['ไม่มีรถไฟไปสนามบิน Senai','—','—'],g:['Grab จากโรงแรม','RM40–60 ต่อคัน','30–40 นาที']}
+};
+const goOf=(d,s)=>GO[d.id+'|'+s.t];
+function goMini(g){if(!g)return '';const c=(ic,a)=>a&&a[1]&&a[1]!=='—'?`<span>${ic} ${esc(a[1])}</span>`:'';const parts=[g.w?`<span>🚶 ${esc(g.w)}</span>`:'',c('🚌',g.b),c('🚇',g.m),c('🚗',g.g)].filter(Boolean);return `<div class="gomini">${parts.join('')}</div>`}
+function goTable(g){if(!g)return '';const row=(ic,lab,a)=>`<tr><th>${ic} ${lab}</th><td>${esc(a[0])}${a[1]&&a[1]!=='—'?`<br><b>${esc(a[1])}</b>`:''}${a[2]&&a[2]!=='—'?` · ${esc(a[2])}`:''}</td></tr>`;return `<div class="menu"><b>วิธีเดินทางมาที่นี่</b>${g.w?`<p style="margin:4px 0">🚶 ${esc(g.w)}</p>`:''}<table class="go">${row('🚌','บัส',g.b)}${row('🚇','MRT/รถไฟ',g.m)}${row('🚗','Grab',g.g)}</table><p class="lbl" style="margin:4px 0 0">ราคา Grab เป็นการประมาณ ราคาจริงดูในแอปก่อนกดเรียก · ค่า MRT/บัสสิงคโปร์คิดตามระยะทาง (แตะบัตร)</p></div>`}
+const DAYMAP=Object.fromEntries(DAYS.map(d=>[d.id,d]));
+const tgName={bts:'BTS',photo:'ถ่ายรูป',food:'กิน',shop:'ช้อป',move:'เดินทาง'};
+
+/* ---------- render: home ---------- */
+document.getElementById('dayCards').innerHTML=DAYS.map(d=>`<a class="dcard" href="#${d.id}">${pic(d.art,P[d.dp]?.img,d.title)}<div><span class="z">${d.dow} ${d.num} ธ.ค. · ${esc(d.budget)}</span><b>${esc(d.title)}</b><span class="z">${esc(d.route.join(' → '))}</span></div></a>`).join('');
+
+/* ---------- render: day ---------- */
+const dsel=document.getElementById('dsel');
+dsel.innerHTML=DAYS.map(d=>`<a href="#${d.id}" data-d="${d.id}"><b>${d.num}</b><span>${d.dow}</span></a>`).join('');
+function stopArt(s){const p=s.p&&P[s.p];return p?ppic(p):pic(s.a||'skyline',null,s.h)}
+function renderDay(id){
+  const d=DAYMAP[id];const i=DAYS.indexOf(d);
+  for(const a of dsel.children)a.classList.toggle('on',a.dataset.d===id);
+  document.getElementById('dayBody').innerHTML=`<div class="dhead">${pic(d.art,P[d.dp]?.img,d.title)}<div class="in"><div class="lbl">${d.dow} ${d.num} ธ.ค. 2026</div><h2>${esc(d.title)}</h2><p class="lbl" style="margin-top:4px">โซน: ${esc(d.zone)}</p><div class="route">${d.route.map(r=>`<span>${esc(r)}</span>`).join('<i>→</i>')}</div><div class="dmeta"><div>งบโดยประมาณ<b>${esc(d.budget)}</b></div><div>การเดินทาง<b>${esc(d.walk)}</b></div><div>จุดแวะ<b>${d.stops.length} จุด</b></div></div></div></div>
+  <ol class="tl">${d.stops.map((s,j)=>`<li class="st" id="${d.id}-${j}"><div class="tm">${esc(s.t)}</div><button class="sc" type="button" data-day="${d.id}" data-i="${j}">${stopArt(s)}<div><div>${(s.tg||[]).map(t=>`<span class="tg ${t}">${tgName[t]}</span>`).join('')}</div><h3>${esc(s.h)}</h3><p>${esc(s.d)}</p>${goMini(goOf(d,s))}</div></button></li>`).join('')}</ol>
+  <div class="dnav">${i>0?`<a class="btn" href="#${DAYS[i-1].id}">← ${DAYS[i-1].num} ธ.ค.</a>`:'<span></span>'}${i<DAYS.length-1?`<a class="btn fill" href="#${DAYS[i+1].id}">${DAYS[i+1].num} ธ.ค. →</a>`:'<a class="btn" href="#check">ไปเช็กลิสต์</a>'}</div>`;
+  markNow();
+}
+
+/* ---------- sheet ---------- */
+const sheet=document.getElementById('sheet'),shBody=document.getElementById('shBody');
+let lastFocus=null;
+function openSheet(html){lastFocus=document.activeElement;shBody.innerHTML=html;sheet.classList.add('open');document.body.style.overflow='hidden';sheet.querySelector('.close').focus()}
+function closeSheet(){sheet.classList.remove('open');document.body.style.overflow='';lastFocus?.focus?.()}
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheet.classList.contains('open'))closeSheet();else drawer.classList.remove('open')}});
+function placeHTML(p,s,g){
+  const kv=[];
+  if(s)kv.push(['เวลา',s.t]);
+  if(p&&p.hrs)kv.push(['เปิด',p.hrs]);
+  if(p&&p.addr)kv.push(['ที่อยู่',p.addr]);
+  if(p&&p.area)kv.push(['ประเทศ',p.area==='JB'?'มาเลเซีย (JB)':'สิงคโปร์']);
+  const links=[];
+  const q=p?p.q:null;
+  if(q)links.push(`<a class="btn fill sm" href="${M(q)}" target="_blank" rel="noopener">Google Maps</a>`);
+  if(s&&s.dir)links.push(`<a class="btn sm" href="${D(s.dir,s.mode)}" target="_blank" rel="noopener">นำทาง</a>`);
+  else if(q)links.push(`<a class="btn sm" href="${D(q,'transit')}" target="_blank" rel="noopener">นำทาง</a>`);
+  if(q)links.push(`<a class="btn sm" href="${M(q)}" target="_blank" rel="noopener">ดูรูปจริง</a>`);
+  if(p&&p.ig)links.push(`<a class="btn sm" href="${IG(p.ig)}" target="_blank" rel="noopener">Instagram</a>`);
+  const title=s?s.h:p.n;
+  return `<div class="art">${p?ppic(p):pic(s.a||'skyline',null,s.h)}</div><div class="in">
+  <div>${s?(s.tg||[]).map(t=>`<span class="tg ${t}">${tgName[t]}</span>`).join(''):''}${p&&p.must?'<span class="must">ต้องไป</span>':''}</div>
+  <h2 id="shTitle">${esc(title)}</h2>
+  ${p&&s&&p.n!==s.h?`<div class="lbl">${esc(p.n)}</div>`:''}
+  ${s&&s.d?`<p style="margin:0">${esc(s.d)}</p>`:''}
+  ${p&&p.menu?`<div class="menu"><b>${p.cat?'เมนูเด่น':'ไฮไลต์'}</b><br>${esc(p.menu)}</div>`:''}
+  ${goTable(g)}
+  ${kv.length?`<dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+  ${p&&p.photo?`<div class="menu"><b>ทริคถ่ายรูป</b><br>${esc(p.photo)}</div>`:''}
+  ${s&&s.warn?`<div class="warn">${esc(s.warn)}</div>`:''}
+  <div class="row">${links.join('')}</div>
+  <p class="lbl">${p&&p.img?`ภาพ: <a href="${FPage(p.img)}" target="_blank" rel="noopener">Wikimedia Commons</a> (สัญญาอนุญาตเปิด เครดิตผู้ถ่ายดูในลิงก์)${p.cat?' · เป็นภาพเมนูประเภทเดียวกัน ไม่ใช่ภาพจากร้านนี้โดยตรง':''}`:'ภาพ: Wikimedia Commons'} · ภาพของร้านจริงกด "ดูรูปจริง"</p></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.sc');if(b){const dd=DAYMAP[b.dataset.day],s=dd.stops[+b.dataset.i];openSheet(placeHTML(s.p?P[s.p]:null,s,goOf(dd,s)));return}
+  const f=e.target.closest('.fc');if(f){openSheet(placeHTML(P[f.dataset.p],null))}
+});
+
+/* ---------- food ---------- */
+const FOODS=Object.entries(P).filter(([,p])=>p.cat);
+const dayOf=k=>DAYS.filter(d=>d.stops.some(s=>s.p===k)).map(d=>d.num).join(', ');
+const cats=['ทั้งหมด','ต้องไป','คาเฟ่','อาหาร','ของหวาน','สิงคโปร์','JB'];
+let cat='ทั้งหมด',qv='';
+const fchips=document.getElementById('fchips'),flist=document.getElementById('flist'),qi=document.getElementById('q');
+fchips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+function drawFood(){
+  const L=FOODS.filter(([k,p])=>{
+    if(cat==='ต้องไป'&&!p.must)return false;
+    if(cat==='สิงคโปร์'&&p.area!=='SG')return false;
+    if(cat==='JB'&&p.area!=='JB')return false;
+    if(cat==='คาเฟ่'&&p.cat!=='คาเฟ่')return false;
+    if(cat==='อาหาร'&&!['อาหาร','อาหารเช้า'].includes(p.cat))return false;
+    if(cat==='ของหวาน'&&!['ของหวาน','ของฝาก'].includes(p.cat))return false;
+    return !qv||(p.n+p.menu+p.addr+p.cat).toLowerCase().includes(qv);
+  });
+  flist.innerHTML=L.length?L.map(([k,p])=>{const dd=dayOf(k);return `<button class="fc" type="button" data-p="${k}">${ppic(p)}<div class="in">${p.must?'<span class="must">ต้องไป</span>':''}<h3>${esc(p.n)}</h3><div class="mn">${esc(p.menu)}</div><div class="mt">${esc(p.cat)} · ${p.area==='JB'?'JB':'สิงคโปร์'}${dd?` · วันที่ ${dd}`:' · ตัวเลือกเสริม'}</div></div></button>`}).join(''):'<p class="lbl">ไม่พบร้านที่ตรงกับคำค้น</p>';
+}
+fchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;for(const x of fchips.children)x.setAttribute('aria-pressed',x===b);drawFood()});
+qi.addEventListener('input',()=>{qv=qi.value.trim().toLowerCase();drawFood()});
+drawFood();
+
+/* ---------- photo ---------- */
+const PH=[['sultanbldg','17 ธ.ค. · 18:40–19:30'],['tanhioknee','17 ธ.ค. เย็น / 21 ธ.ค. เช้า'],['pout','18 ธ.ค. · กลางวัน'],['bridges','18 ธ.ค. · 18:45–19:30'],['museum','18 ธ.ค. · หลัง 19:30'],['supertree','18 ธ.ค. · 21:35'],['pinnacle','19 ธ.ค. · ช่วงสาย'],['tiongbahru','19 ธ.ค. · บ่าย'],['barrage','19 ธ.ค. · 17:15–19:30'],['jewel','19 ธ.ค. · 21:00'],['jalanbesar','20 ธ.ค. · สาย'],['kallang','20 ธ.ค. · 13:15'],['nightsafari','20 ธ.ค. · กลางคืน']];
+document.getElementById('plist').innerHTML=PH.map(([k,w])=>{const p=P[k];return `<button class="fc" type="button" data-p="${k}" style="grid-template-columns:120px 1fr;display:grid">${ppic(p)}<div class="in"><div class="mt">${esc(w)}</div><h3>${esc(p.n)}</h3><div class="mt">${esc(p.photo||p.menu||'')}</div></div></button>`}).join('');
+
+/* ---------- route table ---------- */
+document.getElementById('routeTable').innerHTML=[
+ ['17','ไม่ข้าม (บินลง JB)','—','—'],
+ ['18','950 → Woodlands','TEL: Great World → (Clarke Quay/Chinatown เดิน) → City Hall → Gardens by the Bay','TEL → Woodlands → 950'],
+ ['19','950 → Woodlands','TEL: Outram Park → Great World → Havelock (Tiong Bahru) → Gardens by the Bay · DTL/EWL → Changi','MRT → Woodlands → 950 / Kranji → CW1'],
+ ['20','CW2 → Queen Street','เดิน Jalan Besar/Lavender → Grab ไป Stadium → (คุณ) Grab/MRT ไป Mandai','Queen Street → CW2 (24 ชม.)'],
+ ['21','ไม่ข้าม','—','Grab → Senai']
+].map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?`<b>${c} ธ.ค.</b>`:esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- money ---------- */
+let rates={S:25.6,M:8.2};try{Object.assign(rates,JSON.parse(localStorage.getItem('bts-rates')||'{}'))}catch(e){}
+const rS=document.getElementById('rS'),rM=document.getElementById('rM'),cvAmt=document.getElementById('cvAmt'),cvCur=document.getElementById('cvCur');
+rS.value=rates.S;rM.value=rates.M;
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+const BUD=[
+ ['17 พฤ. (JB)','M',[['Grab สนามบิน (หาร 2)',25],['Hua Mui',30],['คาเฟ่/ของหวาน',20],['ตลาดกลางคืน',30]]],
+ ['18 ศ.','S',[['บัสข้ามแดน + MRT + ค่าธรรมเนียมบัตร',13],['บรันช์ + บะหมี่ + ของหวาน + ชา',50],['กาแฟ Pout',8],['Art Trail',35],['มื้อเย็นสะเต๊ะ',15]]],
+ ['19 ส.','S',[['บัสข้ามแดน + MRT + ค่าธรรมเนียมบัตร',15],['Bolo bun + กาแฟ + Fook Kin',30],['ของว่าง Tiong Bahru',8],['Skybridge',6],['เช่าจักรยาน (ตามเวลาที่ใช้)',6],['มื้อเย็น Jewel + llao llao',28]]],
+ ['20 อา.','S',[['CW2 ไป-กลับ + MRT + M2',16],['Grab ไป Stadium (หาร 2)',6],['Grab Stadium → Mandai (ประมาณการ)',30],['Swee Choon + กาแฟ + มื้อกลางวัน',28],['มื้อเย็นที่ Mandai',20]]],
+ ['21 จ. (JB)','M',[['แกงหัวปลา (หาร 2)',25],['ของฝาก Hiap Joo',30],['กาแฟ/ของว่าง',15],['Grab สนามบิน (หาร 2)',30]]]
+];
+function drawMoney(){
+  rates.S=+rS.value||25.6;rates.M=+rM.value||8.2;
+  try{localStorage.setItem('bts-rates',JSON.stringify(rates))}catch(e){}
+  const v=+cvAmt.value||0,r=cvCur.value==='SGD'?rates.S:rates.M;
+  document.getElementById('cvOut').textContent=`${v.toLocaleString()} ${cvCur.value} ≈ ${fmt(v*r)} บาท`;
+  let tot=0;
+  const rows=BUD.map(([day,cur,items])=>{const sum=items.reduce((a,b)=>a+b[1],0),thb=sum*(cur==='S'?rates.S:rates.M);tot+=thb;const sym=cur==='S'?'S$':'RM';return `<tr><td><b>${day}</b><div class="lbl">${items.map(i=>`${esc(i[0])} ${sym}${i[1]}`).join(' · ')}</div></td><td class="n">${sym}${sum}</td><td class="n">≈ ${fmt(thb)} ฿</td></tr>`}).join('');
+  document.getElementById('budget').innerHTML=`<thead><tr><th>วัน</th><th class="n">สกุลท้องถิ่น</th><th class="n">บาท</th></tr></thead><tbody>${rows}<tr><td><b>รวม 5 วัน / คน</b></td><td></td><td class="n"><b>≈ ${fmt(tot)} ฿</b></td></tr></tbody>`;
+}
+[rS,rM,cvAmt,cvCur].forEach(el=>el.addEventListener('input',drawMoney));
+drawMoney();
+
+/* ---------- checklist ---------- */
+const CH={
+ 'จอง & เอกสาร':['พาสปอร์ตอายุเหลือเกิน 6 เดือน','MDAC 17 ธ.ค. (เข้าทางเครื่องบิน)','MDAC กลับเข้า JB 18 / 19 / 20 (หรือ 21) ธ.ค.','SGAC เข้าสิงคโปร์ 18 / 19 / 20 ธ.ค.','ตั๋วคอนเสิร์ต 20 ธ.ค.','ตั๋ว Bird Paradise + Night Safari (ลงทะเบียนวันเข้า 20 ธ.ค.)','จองรอบ Creatures of the Night','ตั๋ว Art Trail National Gallery (S$35)','ลงทะเบียน BTS POP-UP: ARIRANG','ลงทะเบียน Feel Alive Zone ในแอป','ซื้อน้ำหนักกระเป๋าเพิ่ม (ถ้าจะซื้อ merch)'],
+ 'เน็ต & แอป':['ซื้อและติดตั้ง eSIM ที่ใช้ได้ทั้ง SG + MY','Grab (ผูกบัตรแล้ว)','Google Maps แผนที่ออฟไลน์ SG + JB','แอปจักรยานแบ่งปัน (Anywheel/HelloRide)','แอป Mandai','แอปบัส (SimplyGo / Causeway Link)'],
+ 'เงิน':['บัตรเดบิตท่องเที่ยว แลก SGD + MYR ไว้แล้ว','บัตร Visa/Mastercard แบบ contactless สำหรับ MRT/บัส','เปิดการใช้งานบัตรในต่างประเทศ','เงินสด S$50 + RM200–300 ใบย่อย','บัตรเครดิตสำรองแยกเก็บ'],
+ 'ของติดตัว':['พาวเวอร์แบงก์ + สายชาร์จ','เสื้อกันฝน/ร่มพับ','ARMY Bomb + ถ่านสำรอง','เลนส์ไวด์ + เทเล / ขาตั้งเล็ก / CPL','รองเท้าเดินสบาย','ยากันยุง (Night Safari)','ปลั๊กแปลงขา 3 ขาแบนแบบ UK (ใช้ได้ทั้ง SG และ MY)','ถุงผ้าใส่ของฝาก']
+};
+let saved={};try{saved=JSON.parse(localStorage.getItem('bts-sg-check')||'{}')}catch(e){}
+const clist=document.getElementById('clist');
+clist.innerHTML=Object.entries(CH).map(([g,items],gi)=>`<div class="card"><h3 style="font-size:18px">${esc(g)}</h3><ul>${items.map((it,i)=>{const id=`k${gi}-${i}`;return `<li><label><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span>${esc(it)}</span></label></li>`}).join('')}</ul></div>`).join('');
+function prog(){const all=clist.querySelectorAll('input'),on=clist.querySelectorAll('input:checked');document.querySelector('#prog i').style.width=(on.length/all.length*100)+'%';document.getElementById('progtxt').textContent=`เสร็จแล้ว ${on.length}/${all.length}`}
+clist.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;try{localStorage.setItem('bts-sg-check',JSON.stringify(saved))}catch(err){}prog()});
+prog();
+
+/* ---------- now ---------- */
+function sgNow(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,min:+g('hour')*60+ +g('minute')}}
+const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+function todayDay(){const n=sgNow();return DAYS.find(d=>d.date===n.date)}
+function curIdx(d){const n=sgNow();let i=0;d.stops.forEach((s,j)=>{if(toMin(s.t)<=n.min)i=j});return i}
+function markNow(){const d=todayDay();for(const el of document.querySelectorAll('.st.now'))el.classList.remove('now');if(!d)return;document.getElementById(`${d.id}-${curIdx(d)}`)?.classList.add('now')}
+function drawNow(){
+  const c=new Date('2026-12-20T19:00:00+08:00'),dd=Math.ceil((c-new Date())/864e5);
+  document.getElementById('count').textContent=dd>0?`อีก ${dd} วันถึงคอนเสิร์ต`:(dd===0?'วันนี้คอนเสิร์ต!':'ทริปจบแล้ว');
+  const box=document.getElementById('nowCard'),d=todayDay();
+  if(!d){const pre=sgNow().date<'2026-12-17';box.innerHTML=`<div class="lbl">${pre?'ก่อนเดินทาง':'หลังทริป'}</div><div class="big">${pre?'เตรียมตัวให้พร้อม':'ทริปผ่านไปแล้ว'}</div><p style="margin:6px 0 10px">${pre?'ซื้อ eSIM แลกเงิน จองตั๋วที่ต้องจอง และกรอก MDAC/SGAC ภายใน 3 วันก่อนข้ามแดน':'เก็บหน้านี้ไว้ดูร้านและจุดถ่ายรูปได้'}</p><div class="row"><a class="btn fill" href="#check">เช็กลิสต์</a><a class="btn" href="#d17">ดูวันแรก</a></div>`;markNow();return}
+  const i=curIdx(d),s=d.stops[i],nx=d.stops[i+1],p=s.p&&P[s.p];
+  box.innerHTML=`<div class="lbl">ตอนนี้ · ${d.dow} ${d.num} ธ.ค. (เวลา SG/MY)</div><div class="big">${esc(s.t)} · ${esc(s.h)}</div>${nx?`<p style="margin:6px 0 10px">ต่อไป ${esc(nx.t)} · ${esc(nx.h)}</p>`:''}<div class="row"><a class="btn fill" href="#${d.id}">เปิดแผนวันนี้</a>${p?`<a class="btn" href="${M(p.q)}" target="_blank" rel="noopener">Maps</a>`:''}</div>`;
+  markNow();
+}
+drawNow();setInterval(drawNow,60000);
+
+/* ---------- router ---------- */
+const drawer=document.getElementById('drawer');
+document.getElementById('menuBtn').addEventListener('click',()=>drawer.classList.add('open'));
+drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))drawer.classList.remove('open')});
+document.getElementById('todayBtn').addEventListener('click',()=>{const d=todayDay();location.hash=d?d.id:'home';if(d)setTimeout(()=>document.querySelector('.st.now')?.scrollIntoView({block:'center'}),50)});
+const views=[...document.querySelectorAll('.view')];
+const GUIDE=['go','border','money','net'];
+const NAMES={home:'หน้าแรก',go:'คู่มือ · การเดินทาง',border:'คู่มือ · ข้ามแดน',money:'คู่มือ · เงิน',net:'คู่มือ · อินเทอร์เน็ต',food:'ร้านอาหาร & คาเฟ่',photo:'จุดถ่ายรูป',check:'เช็กลิสต์',sources:'แหล่งข้อมูล'};
+let lastDay='d17';
+function route(){
+  let h=location.hash.slice(1)||'home';
+  let v=h;
+  if(DAYMAP[h]){v='day';lastDay=h;renderDay(h)}
+  else if(GUIDE.includes(h)){v='guide';for(const g of document.querySelectorAll('[data-g]'))g.style.display=g.dataset.g===h?'':'none';for(const a of document.querySelectorAll('.seg a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h)}
+  else if(!views.some(x=>x.dataset.view===h)){v='home';h='home'}
+  for(const x of views)x.classList.toggle('on',x.dataset.view===v);
+  const tab=v==='photo'||v==='sources'?'':v;
+  for(const a of document.querySelectorAll('.tabs a'))a.classList.toggle('on',a.dataset.t===tab||(v==='photo'&&a.dataset.t==='food')||(v==='sources'&&a.dataset.t==='check'));
+  document.querySelector('.tabs a[data-t=day]').setAttribute('href','#'+lastDay);
+  for(const a of drawer.querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h);
+  const d=DAYMAP[h];
+  document.getElementById('ttl').innerHTML=d?`${d.dow} ${d.num} ธ.ค.<small>${esc(d.title)}</small>`:`${esc(NAMES[h]||'BTS THE CITY ARIRANG')}<small>สิงคโปร์ · 17–21 ธ.ค. 2026</small>`;
+  if(sheet.classList.contains('open'))closeSheet();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
